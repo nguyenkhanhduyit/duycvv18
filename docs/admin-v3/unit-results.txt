@@ -1,0 +1,9 @@
+PASS: 18 modules including overview
+PASS: unique module identifiers
+PASS: category breadcrumb
+PASS: fallback breadcrumb
+PASS: accent-insensitive search
+PASS: blog keyword filter
+PASS: draft filter
+PASS: published filter
+8/8 PASS

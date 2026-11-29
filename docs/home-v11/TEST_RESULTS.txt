@@ -1,0 +1,20 @@
+PASS server article safely rebuilds HTML with links, demotes H1 and drops active content
+PASS malformed markup and SVG cannot inject executable elements
+PASS homepage HTML uses real CMS services and no credentials or draft text
+PASS shared graph uses entity IDs, services, no invented rating and no generic Facebook link
+PASS verification accepts explicit code, named meta in any attribute order, rejects scripts
+PASS redirected locales omitted from head and canonical links
+PASS real middleware returns initial home body for ordinary visitor and crawler alike
+PASS article body and crawlable links present without JS; one H1
+PASS real translation has matching HTML language, canonical and body
+PASS untranslated and duplicate slash routes redirect permanently
+PASS blog page 2 has own canonical and real previous page link
+PASS draft, hidden, bad pagination and unknown routes give real 404 and noindex
+PASS published noindex keeps content but has noindex and no structured data
+PASS verification file exact content; unknown file 404
+SEO data read failed: test KV failure
+PASS maintenance and failed data/shell are temporary HTTP 503; admin unaffected
+PASS preview noindex header
+PASS sitemap XML only includes indexable canonical non-redirected URLs and real translations
+PASS RSS omits redirect sources, drafts, noindex, and invalid enclosure
+18/18 PASS

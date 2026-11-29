@@ -1,0 +1,70 @@
+/* Scroll-snap on narrow layouts; compact controls do not grow with item count. */
+.mobile-carousel { min-width: 0; width: 100%; max-width: 100%; }
+.mobile-carousel__controls { display:flex; align-items:center; gap:12px; max-width:420px; margin:10px auto 0; padding:0 4px; }
+.carousel-arrow { width:44px; height:44px; flex:0 0 44px; display:grid; place-items:center; color:var(--text-primary); border:1px solid var(--border-color); border-radius:50%; background:var(--bg-primary); box-shadow:0 3px 12px rgba(45,42,38,.06); transition:transform .18s ease, background .18s ease, border-color .18s ease; }
+.carousel-arrow svg { width:21px; height:21px; }
+.carousel-arrow:disabled { opacity:.35; cursor:default; box-shadow:none; }
+.carousel-indicator { flex:1; min-width:0; }
+.carousel-meta { display:flex; justify-content:center; gap:6px; font-size:.73rem; font-weight:600; color:var(--text-secondary); line-height:1.5; }
+.carousel-count { flex-shrink:0; font-variant-numeric:tabular-nums; color:var(--text-primary); }
+.carousel-progress { height:4px; margin-top:7px; background:var(--border-color); border-radius:8px; overflow:hidden; }
+.carousel-progress > span { display:block; height:100%; background:var(--brand-gradient,var(--primary-gradient)); border-radius:8px; transition:width .18s ease; }
+.mobile-carousel__dots { display:flex; flex-wrap:nowrap; align-items:center; justify-content:center; gap:3px; height:22px; }
+.mobile-carousel__dot { width:32px; height:24px; padding:0; display:grid; place-items:center; }
+.mobile-carousel__dot::after { content:''; width:7px; height:7px; border-radius:10px; background:#a9a39a; transition:width .18s ease,background .18s ease; }
+.mobile-carousel__dot.is-active::after { width:22px; background:var(--primary-color); }
+.mobile-carousel__track:focus-visible,.carousel-arrow:focus-visible,.mobile-carousel__dot:focus-visible { outline:2px solid var(--primary-color); outline-offset:3px; }
+.mobile-carousel .testimonials-carousel > * { scroll-snap-align:start; }
+.mobile-carousel .testimonials-carousel { scroll-padding-inline:16px; }
+@media (max-width: 768px) {
+  .mobile-carousel:not(.mobile-carousel--compact) .mobile-carousel__track {
+    display:flex; flex-wrap:nowrap; justify-content:flex-start; align-items:stretch; gap:14px;
+    min-height:0; width:100%; max-width:100%; overflow-x:auto; overflow-y:hidden;
+    scroll-snap-type:x mandatory; scroll-padding-inline:4px; overscroll-behavior-x:contain;
+    -webkit-overflow-scrolling:touch; scrollbar-width:none; padding:12px 4px 18px; margin:0;
+  }
+  .mobile-carousel:not(.mobile-carousel--compact) .mobile-carousel__track > * {
+    flex:0 0 min(85%,390px); max-width:min(85%,390px); min-width:0; scroll-snap-align:start; scroll-snap-stop:normal; margin-block:0; height:auto;
+  }
+  .mobile-carousel:not(.mobile-carousel--compact) .mobile-carousel__track > :only-child { flex-basis:100%; max-width:100%; }
+  .mobile-carousel:not(.mobile-carousel--compact) .mobile-carousel__track > :last-child:not(:only-child) { margin-inline-end:max(0px, calc(100% - min(85%,390px) - 14px)); }
+  .mobile-carousel .mobile-carousel__track::-webkit-scrollbar { display:none; }
+  .mobile-carousel .testimonials-carousel::before,.mobile-carousel .testimonials-carousel::after { display:none; }
+  .mobile-carousel.mobile-carousel--compact .mobile-carousel__track { display:flex; flex-wrap:nowrap; justify-content:flex-start; gap:8px; overflow-x:auto; overscroll-behavior-x:contain; scrollbar-width:none; padding:5px 4px 9px; margin:12px 0 0; scroll-snap-type:x proximity; }
+  .mobile-carousel--compact .mobile-carousel__track > * { flex:0 0 auto; white-space:nowrap; scroll-snap-align:start; }
+  .mobile-carousel--compact .mobile-carousel__controls { margin:0 auto 16px; }
+  .footer-bottom,.footer-stats { align-items:center; justify-content:center; text-align:center; }
+}
+@media (prefers-reduced-motion:reduce) { .mobile-carousel__track { scroll-behavior:auto!important; } .carousel-arrow,.carousel-progress>span,.mobile-carousel__dot::after { transition:none; } }
+
+/* Keep the full review accessible and reserve its layout while typing. */
+.testimonial-text--typing { position: relative; white-space: pre-wrap; overflow-wrap: anywhere; }
+.testimonial-text__full { display: block; }
+.testimonial-text--typing.is-typing .testimonial-text__full { opacity: 0; }
+.testimonial-text__overlay {
+  position: absolute;
+  inset: 0;
+  color: inherit;
+  pointer-events: none;
+  white-space: inherit;
+  overflow-wrap: inherit;
+}
+.testimonial-text__remaining { visibility: hidden; }
+.testimonial-text__cursor {
+  position: relative;
+  display: inline;
+}
+.testimonial-text__cursor::after {
+  content: '';
+  position: absolute;
+  left: 1px;
+  top: 0.1em;
+  width: 2px;
+  height: 1em;
+  background: currentColor;
+}
+@media (prefers-reduced-motion: reduce) {
+  .testimonial-text--typing.is-typing .testimonial-text__full { opacity: 1; }
+  .testimonial-text__overlay { display: none; }
+}
+

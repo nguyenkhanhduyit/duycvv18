@@ -1,0 +1,191 @@
+/* ========================================
+   TABLER ICON BRIDGE
+   Bản tham chiếu dùng Tabler Icons (`ti ti-*`).
+   Dự án hiện tại dùng Font Awesome (`fas fa-*`) và dữ liệu đã lưu
+   cũng chứa chuỗi `fas fa-*` (ví dụ icon của service/benefit).
+
+   File này:
+     1. Nạp @font-face của Tabler Icons Webfont.
+     2. Khai báo class `.ti` giống Tabler (font-family, line-height...).
+     3. Ánh xạ toàn bộ class FA đang dùng sang glyph Tabler tương đương,
+        để giao diện khớp 100% bản tham chiếu mà không phải sửa dữ liệu.
+
+   Chỉ áp dụng trong khu vực admin (body.admin-luxury / body.admin-page).
+   ======================================== */
+
+/* Bản CSS đầy đủ của Tabler Icons: chứa @font-face + toàn bộ class .ti-*.
+   Phải nạp bản đầy đủ (không chỉ @font-face) vì các rule .ti-xxx::before
+   mới chứa codepoint của từng icon. */
+@import url('https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css');
+
+/* Class gốc giống Tabler (nhấn mạnh để thắng rule mặc định của theme cũ). */
+html[data-theme='luxury'] body.admin-luxury .ti,
+html[data-theme='luxury'] body.admin-page .ti {
+  font-family: 'tabler-icons' !important;
+  speak: never;
+  font-style: normal;
+  font-weight: 400;
+  font-variant: normal;
+  text-transform: none;
+  line-height: 1;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* --- Ánh xạ FA -> Tabler ---
+   Unicode codepoint trích từ tabler-icons-webfont 3.19.0.
+   Mỗi rule đặt cả content + font-family để glyph Tabler hiển thị đúng
+   (nếu chỉ đổi content mà giữ font của Font Awesome sẽ ra ô trống). */
+
+html[data-theme='luxury'] body.admin-luxury .fa-save::before,
+html[data-theme='luxury'] body.admin-page .fa-save::before { content: '\eb62'; }
+html[data-theme='luxury'] body.admin-luxury .fa-plus::before,
+html[data-theme='luxury'] body.admin-page .fa-plus::before { content: '\eb0b'; }
+html[data-theme='luxury'] body.admin-luxury .fa-images::before,
+html[data-theme='luxury'] body.admin-page .fa-images::before { content: '\eb0a'; }
+html[data-theme='luxury'] body.admin-luxury .fa-arrow-left::before,
+html[data-theme='luxury'] body.admin-page .fa-arrow-left::before { content: '\ea19'; }
+html[data-theme='luxury'] body.admin-luxury .fa-long-arrow-alt-right::before,
+html[data-theme='luxury'] body.admin-page .fa-long-arrow-alt-right::before { content: '\ea19'; }
+html[data-theme='luxury'] body.admin-luxury .fa-undo::before,
+html[data-theme='luxury'] body.admin-page .fa-undo::before { content: '\eb77'; }
+html[data-theme='luxury'] body.admin-luxury .fa-share-alt::before,
+html[data-theme='luxury'] body.admin-page .fa-share-alt::before { content: '\eb21'; }
+html[data-theme='luxury'] body.admin-luxury .fa-newspaper::before,
+html[data-theme='luxury'] body.admin-page .fa-newspaper::before { content: '\eafd'; }
+html[data-theme='luxury'] body.admin-luxury .fa-mobile-alt::before,
+html[data-theme='luxury'] body.admin-page .fa-mobile-alt::before { content: '\ea8a'; }
+html[data-theme='luxury'] body.admin-luxury .fa-phone::before,
+html[data-theme='luxury'] body.admin-page .fa-phone::before { content: '\eb09'; }
+html[data-theme='luxury'] body.admin-luxury .fa-desktop::before,
+html[data-theme='luxury'] body.admin-page .fa-desktop::before { content: '\ea89'; }
+html[data-theme='luxury'] body.admin-luxury .fa-info-circle::before,
+html[data-theme='luxury'] body.admin-page .fa-info-circle::before { content: '\eac5'; }
+html[data-theme='luxury'] body.admin-luxury .fa-globe::before,
+html[data-theme='luxury'] body.admin-page .fa-globe::before { content: '\eb54'; }
+html[data-theme='luxury'] body.admin-luxury .fa-lock::before,
+html[data-theme='luxury'] body.admin-page .fa-lock::before { content: '\eae2'; }
+html[data-theme='luxury'] body.admin-luxury .fa-shield-halved::before,
+html[data-theme='luxury'] body.admin-page .fa-shield-halved::before { content: '\eb24'; }
+html[data-theme='luxury'] body.admin-luxury .fa-times::before,
+html[data-theme='luxury'] body.admin-page .fa-times::before { content: '\eb55'; }
+html[data-theme='luxury'] body.admin-luxury .fa-xmark::before,
+html[data-theme='luxury'] body.admin-page .fa-xmark::before { content: '\eb55'; }
+html[data-theme='luxury'] body.admin-luxury .fa-image::before,
+html[data-theme='luxury'] body.admin-page .fa-image::before { content: '\eb0a'; }
+html[data-theme='luxury'] body.admin-luxury .fa-key::before,
+html[data-theme='luxury'] body.admin-page .fa-key::before { content: '\eac7'; }
+html[data-theme='luxury'] body.admin-luxury .fa-lock-open::before,
+html[data-theme='luxury'] body.admin-page .fa-lock-open::before { content: '\eae1'; }
+html[data-theme='luxury'] body.admin-luxury .fa-check::before,
+html[data-theme='luxury'] body.admin-page .fa-check::before { content: '\ea5e'; }
+html[data-theme='luxury'] body.admin-luxury .fa-chevron-down::before,
+html[data-theme='luxury'] body.admin-page .fa-chevron-down::before { content: '\ea5f'; }
+html[data-theme='luxury'] body.admin-luxury .fa-chevron-left::before,
+html[data-theme='luxury'] body.admin-page .fa-chevron-left::before { content: '\ea60'; }
+html[data-theme='luxury'] body.admin-luxury .fa-chevron-right::before,
+html[data-theme='luxury'] body.admin-page .fa-chevron-right::before { content: '\ea61'; }
+html[data-theme='luxury'] body.admin-luxury .fa-angle-double-left::before,
+html[data-theme='luxury'] body.admin-page .fa-angle-double-left::before { content: '\ea64'; }
+html[data-theme='luxury'] body.admin-luxury .fa-angle-double-right::before,
+html[data-theme='luxury'] body.admin-page .fa-angle-double-right::before { content: '\ea65'; }
+html[data-theme='luxury'] body.admin-luxury .fa-sign-out-alt::before,
+html[data-theme='luxury'] body.admin-page .fa-sign-out-alt::before { content: '\eba8'; }
+html[data-theme='luxury'] body.admin-luxury .fa-envelope::before,
+html[data-theme='luxury'] body.admin-page .fa-envelope::before { content: '\eae5'; }
+html[data-theme='luxury'] body.admin-luxury .fa-bell::before,
+html[data-theme='luxury'] body.admin-page .fa-bell::before { content: '\ea35'; }
+html[data-theme='luxury'] body.admin-luxury .fa-calendar::before,
+html[data-theme='luxury'] body.admin-page .fa-calendar::before { content: '\ea53'; }
+html[data-theme='luxury'] body.admin-luxury .fa-bars::before,
+html[data-theme='luxury'] body.admin-page .fa-bars::before { content: '\ec42'; }
+html[data-theme='luxury'] body.admin-luxury .fa-search::before,
+html[data-theme='luxury'] body.admin-page .fa-search::before { content: '\eb1c'; }
+html[data-theme='luxury'] body.admin-luxury .fa-cog::before,
+html[data-theme='luxury'] body.admin-page .fa-cog::before { content: '\eb20'; }
+html[data-theme='luxury'] body.admin-luxury .fa-comments::before,
+html[data-theme='luxury'] body.admin-page .fa-comments::before { content: '\eaef'; }
+html[data-theme='luxury'] body.admin-luxury .fa-crown::before,
+html[data-theme='luxury'] body.admin-page .fa-crown::before { content: '\ed12'; }
+html[data-theme='luxury'] body.admin-luxury .fa-external-link-alt::before,
+html[data-theme='luxury'] body.admin-page .fa-external-link-alt::before { content: '\ea99'; }
+html[data-theme='luxury'] body.admin-luxury .fa-folder-open::before,
+html[data-theme='luxury'] body.admin-page .fa-folder-open::before { content: '\eaad'; }
+html[data-theme='luxury'] body.admin-luxury .fa-home::before,
+html[data-theme='luxury'] body.admin-page .fa-home::before { content: '\eac1'; }
+html[data-theme='luxury'] body.admin-luxury .fa-briefcase::before,
+html[data-theme='luxury'] body.admin-page .fa-briefcase::before { content: '\ea46'; }
+html[data-theme='luxury'] body.admin-luxury .fa-star::before,
+html[data-theme='luxury'] body.admin-page .fa-star::before { content: '\eb2e'; }
+html[data-theme='luxury'] body.admin-luxury .fa-file-alt::before,
+html[data-theme='luxury'] body.admin-page .fa-file-alt::before { content: '\eaa2'; }
+html[data-theme='luxury'] body.admin-luxury .fa-video::before,
+html[data-theme='luxury'] body.admin-page .fa-video::before { content: '\ed22'; }
+html[data-theme='luxury'] body.admin-luxury .fa-cloud-upload-alt::before,
+html[data-theme='luxury'] body.admin-page .fa-cloud-upload-alt::before { content: '\eb47'; }
+html[data-theme='luxury'] body.admin-luxury .fa-film::before,
+html[data-theme='luxury'] body.admin-page .fa-film::before { content: '\eafa'; }
+html[data-theme='luxury'] body.admin-luxury .fa-photo-video::before,
+html[data-theme='luxury'] body.admin-page .fa-photo-video::before { content: '\fc95'; }
+html[data-theme='luxury'] body.admin-luxury .fa-building::before,
+html[data-theme='luxury'] body.admin-page .fa-building::before { content: '\ea4f'; }
+html[data-theme='luxury'] body.admin-luxury .fa-route::before,
+html[data-theme='luxury'] body.admin-page .fa-route::before { content: '\eb17'; }
+html[data-theme='luxury'] body.admin-luxury .fa-window-restore::before,
+html[data-theme='luxury'] body.admin-page .fa-window-restore::before { content: '\ef06'; }
+html[data-theme='luxury'] body.admin-luxury .fa-spinner::before,
+html[data-theme='luxury'] body.admin-page .fa-spinner::before { content: '\f226'; }
+html[data-theme='luxury'] body.admin-luxury .fa-exclamation-circle::before,
+html[data-theme='luxury'] body.admin-page .fa-exclamation-circle::before { content: '\ea05'; }
+html[data-theme='luxury'] body.admin-luxury .fa-trash::before,
+html[data-theme='luxury'] body.admin-page .fa-trash::before { content: '\eb41'; }
+html[data-theme='luxury'] body.admin-luxury .fa-copy::before,
+html[data-theme='luxury'] body.admin-page .fa-copy::before { content: '\ea7a'; }
+html[data-theme='luxury'] body.admin-luxury .fa-play-circle::before,
+html[data-theme='luxury'] body.admin-page .fa-play-circle::before { content: '\ed46'; }
+html[data-theme='luxury'] body.admin-luxury .fa-laptop-code::before,
+html[data-theme='luxury'] body.admin-page .fa-laptop-code::before { content: '\eb64'; }
+html[data-theme='luxury'] body.admin-luxury .fa-thumbs-up::before,
+html[data-theme='luxury'] body.admin-page .fa-thumbs-up::before { content: '\eb3c'; }
+html[data-theme='luxury'] body.admin-luxury .fa-chart-bar::before,
+html[data-theme='luxury'] body.admin-page .fa-chart-bar::before { content: '\ea59'; }
+html[data-theme='luxury'] body.admin-luxury .fa-rocket::before,
+html[data-theme='luxury'] body.admin-page .fa-rocket::before { content: '\ec45'; }
+html[data-theme='luxury'] body.admin-luxury .fa-dollar-sign::before,
+html[data-theme='luxury'] body.admin-page .fa-dollar-sign::before { content: '\eb84'; }
+html[data-theme='luxury'] body.admin-luxury .fa-chart-line::before,
+html[data-theme='luxury'] body.admin-page .fa-chart-line::before { content: '\ea5c'; }
+html[data-theme='luxury'] body.admin-luxury .fa-headset::before,
+html[data-theme='luxury'] body.admin-page .fa-headset::before { content: '\eb90'; }
+html[data-theme='luxury'] body.admin-luxury .fa-shield-alt::before,
+html[data-theme='luxury'] body.admin-page .fa-shield-alt::before { content: '\eb22'; }
+html[data-theme='luxury'] body.admin-luxury .fa-users-cog::before,
+html[data-theme='luxury'] body.admin-page .fa-users-cog::before { content: '\ebf2'; }
+html[data-theme='luxury'] body.admin-luxury .fa-facebook::before,
+html[data-theme='luxury'] body.admin-page .fa-facebook::before { content: '\ec1a'; }
+
+/* Font-family cho toàn bộ icon đã ánh xạ (áp dụng chung để tránh lặp). */
+html[data-theme='luxury'] body.admin-luxury i[class*=' fa-'],
+html[data-theme='luxury'] body.admin-luxury i[class$=' fa-'],
+html[data-theme='luxury'] body.admin-page i[class*=' fa-'],
+html[data-theme='luxury'] body.admin-page i[class$=' fa-'] {
+  font-family: 'tabler-icons' !important;
+  font-weight: 400 !important;
+  font-style: normal;
+  speak: never;
+  text-transform: none;
+  line-height: 1;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Giữ animation xoay của Font Awesome (ti-loader-2 không tự xoay). */
+html[data-theme='luxury'] body.admin-luxury .fa-spin,
+html[data-theme='luxury'] body.admin-page .fa-spin {
+  animation: fa-spin 2s infinite linear;
+}
+
+@keyframes fa-spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}

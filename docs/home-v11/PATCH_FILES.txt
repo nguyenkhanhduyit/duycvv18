@@ -1,0 +1,27 @@
+V11 PATCH FROM V10
+api/data.js
+api/feed.js
+api/sitemap.js
+docs/home-v11/SEO_V11_REPORT.md
+docs/home-v11/TEST_RESULTS.txt
+index.html
+lib/googleVerification.js
+lib/pageBootstrap.js
+lib/publicSchema.js
+lib/resolveGoogleVerification.js
+lib/seoInjection.js
+lib/seoPolicy.js
+lib/serverContent.js
+middleware.js
+public/robots.txt
+scripts/audit/home-v11-seo-check.mjs
+scripts/audit/seo-live-check.mjs
+src/hooks/useSeo.js
+src/pages/BlogPage.jsx
+src/pages/BlogPostPage.jsx
+src/pages/HomePage.jsx
+src/utils/blogPostSchema.js
+src/utils/sanitizeHtml.js
+src/utils/seoUtils.js
+vercel.json
+vite.config.js

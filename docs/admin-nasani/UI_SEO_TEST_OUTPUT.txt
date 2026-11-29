@@ -1,0 +1,42 @@
+PASS HEX normalized
+PASS Invalid colors rejected
+PASS Canonical www
+PASS Unsafe origin skipped
+PASS Canonical fragment removed
+PASS Global noindex wins
+PASS Hidden featured excluded
+PASS Draft excluded
+PASS Global noindex excludes sitemap
+PASS Real translated locales only
+PASS Alternates use valid locales
+PASS Lastmod absent stays absent
+PASS Lastmod valid
+PASS XML escape
+PASS Page parameter validation
+PASS Blog canonical not homepage
+PASS Blog page 2 canonical
+PASS Out of range page noindex
+PASS Translated article metadata
+PASS Missing translation canonical vi
+PASS Draft URL noindex
+PASS Hidden URL noindex
+PASS Unknown URL noindex
+PASS One canonical; JSON-LD escaped
+24/24 PASS
+
+/tmp/duy_ui_capture.py:36: SyntaxWarning: invalid escape sequence '\/'
+  page.evaluate("""assets=>{document.querySelectorAll('img').forEach(x=>{const src=x.getAttribute('src')||'';const path=src.replace(/^https?:\/\/preview.local/,'');if(assets[path])x.src=assets[path]});}""",assets)
+fa [PosixPath('/tmp/nasref/assets/admin/fontawesome611/all.css')]
+root len 117042
+errors []
+OK screenshot media
+OK screenshot hero
+OK screenshot footer
+OK screenshot blog
+OK screenshot blog-categories
+OK screenshot services
+PASS Footer HEX -> preview -> save JSON -> reload mock
+PASS Hero HEX -> preview -> save JSON -> reload mock
+PASS Invalid HEX blocks saving
+PASS Reset gradient
+TESTS [('Footer HEX -> preview -> save JSON -> reload mock', True), ('Hero HEX -> preview -> save JSON -> reload mock', True), ('Invalid HEX blocks saving', True), ('Reset gradient', True)] JS ERRORS []

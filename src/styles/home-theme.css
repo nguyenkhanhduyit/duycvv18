@@ -1,0 +1,84 @@
+/* Only the public home wrapper receives these overrides. No changes to layout or motion. */
+.home-custom-theme {
+  --bg-primary:var(--home-page-background);
+  --bg-secondary:var(--home-benefits-background);
+  --bg-dark:var(--home-footer-background);
+  --text-primary:var(--home-text);
+  --text-secondary:var(--home-muted-text);
+  --text-light:var(--home-muted-text);
+  --border-color:var(--home-border);
+  --primary-color:var(--home-accent-text);
+  --primary-dark:var(--home-accent-text);
+  --primary-light:var(--home-accent-start);
+  --secondary-color:var(--home-accent-end);
+  --accent-color:var(--home-accent-start);
+  --primary-gradient:linear-gradient(135deg,var(--home-accent-start),var(--home-accent-end));
+  --brand-color-start:var(--home-accent-start);
+  --brand-color-end:var(--home-accent-end);
+  --brand-gradient:var(--primary-gradient);
+  --brand-gradient-soft:linear-gradient(135deg,var(--home-badge-background),var(--home-card-background));
+  --brand-color-shadow:color-mix(in srgb,var(--home-accent-start) 35%,transparent);
+  --accent-soft:var(--home-badge-background);
+  --accent-glow:var(--brand-color-shadow);
+  --accent-overlay:color-mix(in srgb,var(--home-accent-text) 85%,transparent);
+  --widget-glow:var(--brand-color-shadow);
+  --widget-glow-strong:var(--brand-color-shadow);
+  --lux-text:var(--home-text);
+  background:var(--home-page-background);color:var(--home-text);
+}
+html .home-custom-theme .home-3d {background:var(--home-page-background);color:var(--home-text);--motion-border:var(--home-accent-start);}
+html .home-custom-theme .hero {background:var(--home-hero-background);}
+html .home-custom-theme .hero-background {background:none;}
+html .home-custom-theme #services {background:var(--home-services-background);}
+html .home-custom-theme #benefits {background:var(--home-benefits-background);}
+html .home-custom-theme #portfolio {background:var(--home-portfolio-background);}
+html .home-custom-theme #testimonials {background:var(--home-testimonials-background);}
+html .home-custom-theme #blog-preview {background:var(--home-blog-background);}
+html .home-custom-theme .company-map-section {background:var(--home-map-background);}
+/* Hard-coded champagne surfaces in the legacy CSS are replaced only in enabled mode. */
+html[data-theme] .home-custom-theme :is(.service-card,.benefit-card,.portfolio-card,.testimonial-card,.blog-card-4d,.empty-state,.hero-stats,.company-map-wrap,.company-map-placeholder) {
+  background:var(--home-card-background);border-color:var(--home-border);color:var(--home-text);
+}
+html[data-theme] .home-custom-theme :is(.service-card,.benefit-card,.portfolio-card,.testimonial-card,.blog-card-4d):is(:hover,:focus-within,.is-active,.featured) {border-color:var(--home-accent-start);}
+html .home-custom-theme :is(.hero-title,.section-title,.service-title,.benefit-title,.portfolio-title,.testimonial-author h4,.blog-card-title,.blog-card-body h3,.profile-info h3,.empty-state-title) {color:var(--home-text);}
+html[data-theme] .home-custom-theme :is(.hero-subtitle,.section-description,.service-description,.service-features,.benefit-description,.portfolio-description,.testimonial-text,.testimonial-author p,.blog-card-body p,.profile-info p,.stat-label,.empty-state-text,.pagination-info,.carousel-count) {color:var(--home-muted-text);}
+html[data-theme] .home-custom-theme :is(.section-badge,.hero-badge,.badge,.service-icon,.benefit-icon,.portfolio-category,.blog-card-category,.blog-card-tag,.filter-btn,.pagination-btn,.carousel-arrow,.empty-state-icon) {
+  background:var(--home-badge-background);color:var(--home-badge-text);border-color:var(--home-border);
+}
+html[data-theme] .home-custom-theme :is(.typed-text,.portfolio-cta,.service-features i,.footer-contact i,.visitor-stat i,.footer-brand i) {color:var(--home-accent-text);}
+html[data-theme] .home-custom-theme :is(.gradient-text,.stat-number,.vip-popup__title) {background-image:var(--primary-gradient);}
+html[data-theme] .home-custom-theme :is(.btn-primary,.service-badge,.filter-btn.active,.pagination-btn.active,.portfolio-link,.widget-social-btn,.back-to-top,.widget-hotline-btn,.vip-popup__cta,.nav-menu__luxury-icon,.nav-brand-icon,.footer-brand-icon) {
+  background:var(--primary-gradient)!important;color:var(--home-button-text)!important;border-color:var(--home-accent-start);box-shadow:0 6px 18px var(--brand-color-shadow);
+}
+html[data-theme] .home-custom-theme :is(.btn-primary,.service-badge,.filter-btn.active,.pagination-btn.active,.portfolio-link,.widget-social-btn,.back-to-top,.widget-hotline-btn,.vip-popup__cta,.nav-menu__luxury-icon,.nav-brand-icon,.footer-brand-icon) :is(i,svg,span) {color:inherit!important;}
+html .home-custom-theme :is(.testimonial-stars,.testimonial-star,.testimonial-stars i) {color:var(--home-star);}
+html .home-custom-theme .profile-img {border-color:var(--home-border);box-shadow:0 0 0 3px var(--home-accent-start),0 20px 40px var(--brand-color-shadow);}
+html .home-custom-theme .testimonial-avatar-wrap {background:var(--primary-gradient);border-color:var(--home-border);}
+html .home-custom-theme .portfolio-overlay {background:var(--accent-overlay);}
+html .home-custom-theme .mobile-carousel__dot::after {background:var(--home-border);}
+html .home-custom-theme .mobile-carousel__dot.is-active::after {background:var(--home-accent-start);}
+html .home-custom-theme :is(.scroll-progress,.carousel-progress>span) {background:var(--primary-gradient);}
+html .home-custom-theme :is(.testimonials-carousel-wrap)::before {background:linear-gradient(90deg,var(--home-testimonials-background),transparent);}
+html .home-custom-theme :is(.testimonials-carousel-wrap)::after {background:linear-gradient(270deg,var(--home-testimonials-background),transparent);}
+html[data-theme] .home-custom-theme .header {background:var(--home-header-background);border-color:var(--home-border);color:var(--home-header-text);}
+html[data-theme] .home-custom-theme .header.scrolled {background:var(--home-header-background);border-color:var(--home-border);}
+html[data-theme] .home-custom-theme .header :is(.nav-brand,.nav-link,.nav-menu__luxury-eyebrow,.nav-menu__luxury-eyebrow small,.site-lang-label,.site-lang-trigger,.site-lang-option) {color:var(--home-header-text);}
+html[data-theme] .home-custom-theme .header :is(.site-lang-trigger,.site-lang-menu,.nav-toggle--luxury) {background:var(--home-header-background);border-color:var(--home-border);}
+html[data-theme] .home-custom-theme .header .nav-toggle span {background:var(--home-header-text);}
+html[data-theme] .home-custom-theme .header .nav-link.active {text-decoration:underline;text-decoration-color:var(--home-accent-start);text-underline-offset:5px;}
+@media(max-width:1100px) {
+  html[data-theme] .home-custom-theme .header .nav-menu.nav-menu--luxury {background:var(--home-header-background);border-color:var(--home-border);}
+  html[data-theme] .home-custom-theme .header .nav-menu.nav-menu--luxury .nav-link {color:var(--home-header-text);}
+  html[data-theme] .home-custom-theme .header .nav-menu.nav-menu--luxury .nav-link::before {color:var(--home-header-text);}
+  html[data-theme] .home-custom-theme .header .nav-menu.nav-menu--luxury .nav-link.active {background:color-mix(in srgb,var(--home-header-background) 80%,var(--home-accent-start));border-color:var(--home-border);}
+}
+html[data-theme] .home-custom-theme .footer {background:var(--home-footer-background);color:var(--home-footer-text);border-color:var(--home-border);}
+html[data-theme] .home-custom-theme .footer :is(.footer-brand,.footer-title,.footer-description,.footer-links a,.footer-contact li,.footer-contact a,.footer-bottom,.visitor-stat,.visitor-stat strong) {color:var(--home-footer-text);}
+html[data-theme] .home-custom-theme .footer :is(.footer-content,.footer-bottom) {border-color:var(--home-border);}
+html[data-theme] .home-custom-theme .footer .footer-social a {background:var(--home-badge-background);color:var(--home-badge-text);border-color:var(--home-border);}
+html[data-theme] .home-custom-theme :is(.vip-popup,.widget-social-bar) {background:var(--home-card-background)!important;border-color:var(--home-border);color:var(--home-text);}
+html[data-theme] .home-custom-theme :is(.vip-popup__content,.vip-popup__close) {color:var(--home-text);}
+html .home-custom-theme :focus-visible {outline-color:var(--home-accent-start);}
+html[data-theme] .home-custom-theme .header .site-lang-option:is(:hover,.is-active) {background:color-mix(in srgb,var(--home-header-background) 80%,var(--home-accent-start));color:var(--home-header-text);}
+html[data-theme] .home-custom-theme :is(.vip-popup__close,.vip-popup__chrome) {background:var(--home-badge-background);border-color:var(--home-border);color:var(--home-badge-text);}
+html[data-theme] .home-custom-theme .footer :is(.footer-contact i,.visitor-stat i,.footer-brand i) {color:var(--home-footer-text);}

@@ -1,0 +1,9 @@
+HOTFIX 28/11/2026 — dựa trên nguyenkhanhduyit2.rar
+Chỉ chép đè 4 file theo đường dẫn tương ứng, không thay .env, database, Git hay cấu hình khác.
+1. lib/apiSecurity.js: thêm import resolveAllowedOrigins từ requestSecurity.js. Sửa lỗi 500 cho POST admin-login, visitors và các API dùng guard.
+2. api/admin-login.js: GET session=1 trả 200 và authenticated:false khi chưa đăng nhập; POST sai mật khẩu và API protected vẫn 401. Đây là điều chỉnh hợp đồng endpoint kiểm tra phiên, không bỏ xác thực.
+3. src/components/home/TestimonialsSection.jsx: TypingReviewText bắt đầu trống, tăng từng grapheme, chỉ chạy khi vào viewport/tab active, tôn trọng reduced motion; reset khi nội dung đổi.
+4. src/styles/mobile-carousel.css: ẩn bản đầy đủ bằng opacity trong lúc gõ, giữ chiều cao, ẩn phần chưa gõ; hiện lại khi kết thúc.
+Kiểm thử: 9 trường hợp API với KV giả lập đạt; 129 JS/18 CSS parse đạt; Chromium kiểm tra CSS/markup tĩnh tại 320,390,1440 px đạt. Chưa chạy Vite build, React E2E thực tế, Vercel/Redis production.
+Sau khi thay: npm run build; git add 4 file; git commit; git push; kiểm tra deploy Vercel mới và thử đăng nhập/visitors/typing trên mobile và desktop.
+Nếu POST còn 403: kiểm tra SITE_URL đúng origin. 503: kiểm tra ADMIN_SESSION_SECRET và ADMIN_DEFAULT_PASSWORD/DB. 401 POST: sai thông tin hoặc cookie chưa có với API bảo vệ. Không gửi secret/token qua chat.

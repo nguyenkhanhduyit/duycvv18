@@ -1,0 +1,182 @@
+{
+  "checks": {
+    "native HTML field can accept pasted markup": true,
+    "sanitizer removes scripts and event handlers": true,
+    "media initial images": true,
+    "media title treated as text": true,
+    "media accent insensitive query": true,
+    "media empty state": true,
+    "media sort": true,
+    "media list view": true,
+    "media grid view": true,
+    "media video filter": true,
+    "video preview uses video element": true,
+    "preview closes": true,
+    "media pagination last page": true,
+    "media search resets pagination": true
+  },
+  "responsive": [
+    {
+      "screen": "overview",
+      "width": 320,
+      "viewport": 320,
+      "scroll": 320,
+      "main": 320,
+      "content": 296,
+      "pass": true
+    },
+    {
+      "screen": "overview",
+      "width": 390,
+      "viewport": 390,
+      "scroll": 390,
+      "main": 390,
+      "content": 366,
+      "pass": true
+    },
+    {
+      "screen": "overview",
+      "width": 768,
+      "viewport": 768,
+      "scroll": 768,
+      "main": 768,
+      "content": 728,
+      "pass": true
+    },
+    {
+      "screen": "overview",
+      "width": 1024,
+      "viewport": 1024,
+      "scroll": 1024,
+      "main": 1024,
+      "content": 984,
+      "pass": true
+    },
+    {
+      "screen": "overview",
+      "width": 1440,
+      "viewport": 1440,
+      "scroll": 1440,
+      "main": 1440,
+      "content": 1136,
+      "pass": true
+    },
+    {
+      "screen": "overview",
+      "width": 1920,
+      "viewport": 1920,
+      "scroll": 1920,
+      "main": 1920,
+      "content": 1540,
+      "pass": true
+    },
+    {
+      "screen": "editor",
+      "width": 320,
+      "viewport": 320,
+      "scroll": 320,
+      "main": 320,
+      "content": 296,
+      "pass": true
+    },
+    {
+      "screen": "editor",
+      "width": 390,
+      "viewport": 390,
+      "scroll": 390,
+      "main": 390,
+      "content": 366,
+      "pass": true
+    },
+    {
+      "screen": "editor",
+      "width": 768,
+      "viewport": 768,
+      "scroll": 768,
+      "main": 768,
+      "content": 728,
+      "pass": true
+    },
+    {
+      "screen": "editor",
+      "width": 1024,
+      "viewport": 1024,
+      "scroll": 1024,
+      "main": 1024,
+      "content": 984,
+      "pass": true
+    },
+    {
+      "screen": "editor",
+      "width": 1440,
+      "viewport": 1440,
+      "scroll": 1440,
+      "main": 1440,
+      "content": 1136,
+      "pass": true
+    },
+    {
+      "screen": "editor",
+      "width": 1920,
+      "viewport": 1920,
+      "scroll": 1920,
+      "main": 1920,
+      "content": 1540,
+      "pass": true
+    },
+    {
+      "screen": "media",
+      "width": 320,
+      "viewport": 320,
+      "scroll": 320,
+      "main": 320,
+      "content": 296,
+      "pass": true
+    },
+    {
+      "screen": "media",
+      "width": 390,
+      "viewport": 390,
+      "scroll": 390,
+      "main": 390,
+      "content": 366,
+      "pass": true
+    },
+    {
+      "screen": "media",
+      "width": 768,
+      "viewport": 768,
+      "scroll": 768,
+      "main": 768,
+      "content": 728,
+      "pass": true
+    },
+    {
+      "screen": "media",
+      "width": 1024,
+      "viewport": 1024,
+      "scroll": 1024,
+      "main": 1024,
+      "content": 984,
+      "pass": true
+    },
+    {
+      "screen": "media",
+      "width": 1440,
+      "viewport": 1440,
+      "scroll": 1440,
+      "main": 1440,
+      "content": 1136,
+      "pass": true
+    },
+    {
+      "screen": "media",
+      "width": 1920,
+      "viewport": 1920,
+      "scroll": 1920,
+      "main": 1920,
+      "content": 1540,
+      "pass": true
+    }
+  ]
+}

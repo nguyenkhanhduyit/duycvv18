@@ -1,0 +1,531 @@
+/* ========================================
+   ADMIN LOGIN — bản tham chiếu
+   Đo trực tiếp computed style trên
+   https://suaxediennangluongxanh.com/admin/user/login
+
+   Thông số chính:
+     • Nền body            : #f8f7fa
+     • Wrapper             : flex, căn giữa cả 2 chiều, padding 24px 0
+     • Inner               : max-width 400px, padding 24px 0, position relative
+     • Blob SVG ::before   : 238x233, top -55px, left -40px
+     • Blob SVG ::after    : 180x180, bottom -30px, right -56px
+     • Card               : 400px, radius 6px, shadow 0 1px 8px rgba(165,163,174,.83)
+     • Card-body padding  : 20px
+     • Brand logo         : 116 x 105 (img), wrapper 136px, padding 0 10px
+     • Tiêu đề            : 20px/700, màu #e10c0d, margin-bottom 4px
+     • Subtitle           : 15px, màu #6f6b7d, margin-bottom 24px
+     • Input              : height 45px, font 15px, border 1px #c5c4c6, radius 6px
+     • Input icon         : position absolute, bottom 11px, right 10px, font 22px
+     • Nút đăng nhập      : height 45px, nền #c02026, radius 6px, shadow 0 2px 4px rgba(...,.3)
+     • Checkbox           : 16.8px, border 1px #c5c4c6, radius 3.5px
+     • Hotline            : màu #e10c0d, bold, căn giữa
+     • Copyright          : 15px, fixed bottom 20px, căn giữa
+   ======================================== */
+
+html[data-theme='luxury'] body.admin-page {
+  --ref-primary: #c02026;
+  --ref-primary-hover: #af424f;
+  --ref-body-bg: #f8f7fa;
+  --ref-surface: #ffffff;
+  --ref-text: #6f6b7d;
+  --ref-text-strong: #5d596c;
+  --ref-border-soft: #e5e7eb;
+  --ref-input-border: #c5c4c6;
+  --ref-radius: 6px;
+  --ref-shadow-card: 0 1px 8px rgba(165, 163, 174, 0.83);
+  --ref-shadow-btn: 0 2px 4px rgba(165, 163, 174, 0.3);
+  --ref-font: 'Public Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Oxygen,
+    Ubuntu, Cantarell, 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
+}
+
+html[data-theme='luxury'] body.admin-page.login-luxury {
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  background: var(--ref-body-bg);
+  color: var(--ref-text);
+  font-family: var(--ref-font);
+  font-size: 14px;
+  line-height: 1.47;
+  -webkit-font-smoothing: antialiased;
+}
+
+html[data-theme='luxury'] body.admin-page.login-luxury * {
+  font-family: var(--ref-font);
+}
+
+/* Bản tham chiếu: `.authentication-wrapper` là con trực tiếp của <body> và chiếm
+   100% chiều rộng. Ở đây wrapper nằm trong #root nên cần #root rộng 100% để
+   card giữ đúng bề rộng ở mobile. */
+html[data-theme='luxury'] body.admin-page.login-luxury #root {
+  width: 100%;
+}
+
+html[data-theme='luxury'] .login-luxury {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 24px 0;
+}
+
+html[data-theme='luxury'] .login-luxury__inner {
+  position: relative;
+  width: 400px;
+  max-width: 100%;
+  padding: 24px 0;
+  margin: 0 auto;
+  text-align: center;
+}
+
+/* --- Blob trang trí góc (khớp .authentication-inner của bản tham chiếu) --- */
+html[data-theme='luxury'] .login-luxury__inner::before {
+  content: ' ';
+  position: absolute;
+  width: 238px;
+  height: 233px;
+  top: -55px;
+  left: -40px;
+  background-image: url("data:image/svg+xml,%3Csvg width='239' height='234' viewBox='0 0 239 234' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Crect x='88.5605' y='0.700195' width='149' height='149' rx='19.5' stroke='%237367F0' stroke-opacity='0.16'/%3E%3Crect x='0.621094' y='33.761' width='200' height='200' rx='10' fill='%237367F0' fill-opacity='0.08'/%3E%3C/svg%3E");
+}
+
+html[data-theme='luxury'] .login-luxury__inner::after {
+  content: ' ';
+  position: absolute;
+  width: 180px;
+  height: 180px;
+  bottom: -30px;
+  right: -56px;
+  background-image: url("data:image/svg+xml,%3Csvg width='181' height='181' viewBox='0 0 181 181' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Crect x='1.30469' y='1.44312' width='178' height='178' rx='19' stroke='%237367F0' stroke-opacity='0.16' stroke-width='2' stroke-dasharray='8 8'/%3E%3Crect x='22.8047' y='22.9431' width='135' height='135' rx='10' fill='%237367F0' fill-opacity='0.08'/%3E%3C/svg%3E");
+}
+
+/* --- Link "View website" --- */
+html[data-theme='luxury'] .login-luxury__website-link {
+  display: block;
+  margin: 0 0 10px;
+  padding: 0;
+  color: #ff0000;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.54;
+  text-align: center;
+  text-decoration: none;
+}
+
+html[data-theme='luxury'] .login-luxury__website-link:hover {
+  color: var(--ref-primary-hover);
+}
+
+html[data-theme='luxury'] .login-luxury__website-link .ti {
+  display: inline-block;
+  font-size: 20px;
+  line-height: 20px;
+  margin-right: 0;
+  vertical-align: middle;
+}
+
+/* --- Card ---
+   Bản tham chiếu: `.card-login > .card-body` có padding đều 20px; các phần tử con
+   bên trong không tự đặt padding riêng. */
+html[data-theme='luxury'] .login-luxury__card {
+  width: 400px;
+  max-width: 100%;
+  padding: 20px;
+  margin: 0;
+  background: var(--ref-surface);
+  border: 0;
+  border-radius: var(--ref-radius);
+  box-shadow: var(--ref-shadow-card);
+  text-align: left;
+}
+
+/* --- Brand --- */
+html[data-theme='luxury'] .login-luxury__brand {
+  display: flex;
+  justify-content: center;
+  margin: 0 0 4px;
+  padding: 0;
+}
+
+html[data-theme='luxury'] .login-luxury__brand-logo {
+  display: block;
+  width: 136px;
+  height: 105px;
+  padding: 0 10px;
+  overflow: hidden;
+}
+
+html[data-theme='luxury'] .login-luxury__brand-logo img {
+  display: block;
+  width: 116px;
+  height: 105px;
+  max-width: none;
+  padding: 20px 0 15px;
+  object-fit: contain;
+}
+
+/* --- Tiêu đề / subtitle --- */
+html[data-theme='luxury'] .login-luxury__title {
+  margin: 0 0 4px;
+  padding: 8px 0 0;
+  font-family: var(--ref-font);
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.37;
+  text-align: center;
+  text-transform: uppercase;
+  color: #e10c0d;
+}
+
+html[data-theme='luxury'] .login-luxury__subtitle {
+  margin: 0 0 24px;
+  padding: 0;
+  font-family: var(--ref-font);
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.47;
+  text-align: center;
+  color: var(--ref-text);
+}
+
+/* --- Form --- */
+html[data-theme='luxury'] .login-luxury__form {
+  margin: 0;
+  padding: 0;
+}
+
+html[data-theme='luxury'] .login-luxury__field {
+  position: relative;
+  margin: 0 0 16px;
+  padding: 0;
+}
+
+html[data-theme='luxury'] .login-luxury__field label {
+  display: inline-block;
+  margin: 0 0 10px;
+  padding: 0;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.47;
+  color: var(--ref-text-strong);
+}
+
+html[data-theme='luxury'] .login-luxury__input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+html[data-theme='luxury'] .login-luxury__input-wrap input {
+  display: block;
+  width: 100%;
+  height: 45px;
+  padding: 6.752px 14px;
+  border: 1px solid var(--ref-input-border);
+  border-radius: var(--ref-radius);
+  background: var(--ref-surface);
+  color: var(--ref-text);
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.5;
+  box-shadow: none;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+html[data-theme='luxury'] .login-luxury__input-wrap input::placeholder {
+  color: #b7b5be;
+  opacity: 1;
+}
+
+html[data-theme='luxury'] .login-luxury__input-wrap input:focus {
+  border-color: var(--ref-primary-hover);
+  box-shadow: 0 0.125rem 0.25rem rgba(165, 163, 174, 0.3);
+}
+
+html[data-theme='luxury'] .login-luxury__input-wrap input:disabled {
+  background-color: rgba(75, 70, 92, 0.08);
+  opacity: 1;
+}
+
+/* Icon nằm trong ô tài khoản */
+html[data-theme='luxury'] .login-luxury__input-wrap > .ti {
+  position: absolute;
+  right: 10px;
+  bottom: 11px;
+  font-size: 22px;
+  line-height: 1;
+  color: var(--ref-text);
+  pointer-events: none;
+}
+
+/* Ô mật khẩu: input + nút mắt dạng input-group (khớp bản tham chiếu) */
+html[data-theme='luxury'] .login-luxury__input-wrap--group {
+  display: flex;
+  align-items: stretch;
+}
+
+html[data-theme='luxury'] .login-luxury__input-wrap--group input {
+  flex: 1 1 auto;
+  min-width: 0;
+  border-right: 0;
+  border-radius: var(--ref-radius) 0 0 var(--ref-radius);
+}
+
+html[data-theme='luxury'] .login-luxury__toggle-pw {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 45px;
+  margin-left: -1px;
+  padding: 6.752px 12px;
+  border: 1px solid var(--ref-input-border);
+  border-left: 0;
+  border-radius: 0 var(--ref-radius) var(--ref-radius) 0;
+  background: var(--ref-surface);
+  color: var(--ref-text);
+  font-size: 22.4px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+html[data-theme='luxury'] .login-luxury__toggle-pw > .ti {
+  font-size: 22.4px;
+  line-height: 22.4px;
+}
+
+html[data-theme='luxury'] .login-luxury__toggle-pw:hover {
+  color: var(--ref-primary);
+}
+
+html[data-theme='luxury'] .login-luxury__toggle-pw:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+/* --- Ghi nhớ đăng nhập (float-left, giống bản tham chiếu) --- */
+html[data-theme='luxury'] .login-luxury__remember {
+  display: block;
+  min-height: 30.05px;
+  padding-left: 23.8px;
+  margin: 0 0 16px;
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.47;
+  color: var(--ref-text);
+  cursor: pointer;
+}
+
+html[data-theme='luxury'] .login-luxury__remember input[type='checkbox'] {
+  float: left;
+  flex-shrink: 0;
+  width: 16.8px;
+  height: 16.8px;
+  margin: 1.89px 0 0 -23.8px;
+  appearance: none;
+  background-color: #fff;
+  border: 1.6px solid var(--ref-input-border);
+  border-radius: 3.5px;
+  color: #2563eb;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+html[data-theme='luxury'] .login-luxury__remember input[type='checkbox']:focus {
+  outline: 0;
+  border-color: var(--ref-primary);
+  box-shadow: 0 0.125rem 0.25rem rgba(165, 163, 174, 0.3);
+}
+
+html[data-theme='luxury'] .login-luxury__remember input[type='checkbox']:checked {
+  background-color: var(--ref-primary);
+  border-color: var(--ref-primary);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='11' height='13' viewBox='0 0 15 14' fill='none'%3E%3Cpath d='M3.41667 7L6.33333 9.91667L12.1667 4.08333' stroke='%23fff' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: 100%;
+}
+
+/* --- Thông báo lỗi --- */
+html[data-theme='luxury'] .login-luxury__error {
+  margin: 0 0 16px;
+  padding: 0.6rem 0.85rem;
+  border: 1px solid rgba(192, 32, 38, 0.35);
+  border-left: 4px solid var(--ref-primary);
+  border-radius: var(--ref-radius);
+  background: #fdf1f2;
+  color: var(--ref-primary);
+  font-size: 14px;
+  line-height: 1.47;
+}
+
+html[data-theme='luxury'] .login-luxury__error .ti,
+html[data-theme='luxury'] .login-luxury__error .fas {
+  margin-right: 6px;
+}
+
+/* --- Banner khoá đăng nhập --- */
+html[data-theme='luxury'] .login-luxury__lock-banner {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  margin: 0 0 16px;
+  padding: 0.75rem 0.9rem;
+  border: 1px solid rgba(247, 103, 7, 0.35);
+  border-left: 4px solid #f76707;
+  border-radius: var(--ref-radius);
+  background: #fff8f0;
+  color: #ad4e00;
+  font-size: 14px;
+  line-height: 1.47;
+  text-align: left;
+}
+
+html[data-theme='luxury'] .login-luxury__lock-banner > .ti,
+html[data-theme='luxury'] .login-luxury__lock-banner > .fas {
+  flex: 0 0 auto;
+  font-size: 20px;
+  line-height: 1.2;
+  color: #f76707;
+}
+
+html[data-theme='luxury'] .login-luxury__lock-copy {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+html[data-theme='luxury'] .login-luxury__lock-timer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.4rem;
+  margin-top: 0.2rem;
+  font-size: 13px;
+}
+
+html[data-theme='luxury'] .login-luxury__lock-timer-label {
+  color: #ad4e00;
+}
+
+html[data-theme='luxury'] .login-luxury__lock-timer-value {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+html[data-theme='luxury'] .login-luxury__lock-timer-hint {
+  color: #ad4e00;
+  opacity: 0.85;
+}
+
+/* --- Nút đăng nhập --- */
+html[data-theme='luxury'] .login-luxury__submit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  width: 100%;
+  height: 45px;
+  margin: 0 0 16px;
+  padding: 9.6px 20px;
+  border: 1px solid var(--ref-primary);
+  border-radius: var(--ref-radius);
+  background: var(--ref-primary);
+  color: #fff;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.47;
+  text-align: center;
+  box-shadow: var(--ref-shadow-btn);
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+html[data-theme='luxury'] .login-luxury__submit:hover:not(:disabled) {
+  background: var(--ref-primary-hover);
+  border-color: var(--ref-primary-hover);
+}
+
+html[data-theme='luxury'] .login-luxury__submit:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+/* --- Hotline (khớp .hotline-login của bản tham chiếu) --- */
+html[data-theme='luxury'] .login-luxury__hotline {
+  margin: 0;
+  padding: 0;
+  text-align: center;
+  color: #e10c0d;
+}
+
+html[data-theme='luxury'] .login-luxury__hotline p {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  justify-content: center;
+  min-height: 25.6px;
+  margin: 0 0 5px;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.47;
+  text-align: center;
+}
+
+html[data-theme='luxury'] .login-luxury__hotline a {
+  color: #e10c0d;
+  font-size: 15px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+html[data-theme='luxury'] .login-luxury__hotline a:hover {
+  text-decoration: underline;
+}
+
+html[data-theme='luxury'] .login-luxury__hotline img {
+  display: block;
+  position: relative;
+  width: 80px;
+  height: 25.6px;
+  object-fit: contain;
+}
+
+/* --- Copyright (fixed bottom) --- */
+html[data-theme='luxury'] .login-luxury__copyright {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 20px;
+  width: 100%;
+  margin: 48px 0 0;
+  font-size: 15px;
+  font-weight: 400;
+  text-align: center;
+  color: var(--ref-text);
+}
+
+@media (max-width: 575.98px) {
+  html[data-theme='luxury'] .login-luxury__inner::before,
+  html[data-theme='luxury'] .login-luxury__inner::after {
+    display: none;
+  }
+}
+
+@media (max-width: 480px) {
+  /* Bản tham chiếu: `.authentication-wrapper` giữ padding dọc 24px,
+     `.authentication-inner` rộng 100% (không co lại), copyright vẫn fixed ở đáy. */
+  html[data-theme='luxury'] .login-luxury {
+    padding: 24px 0;
+  }
+
+  html[data-theme='luxury'] .login-luxury__inner {
+    flex: 0 0 auto;
+    width: 100%;
+    padding: 24px 0;
+  }
+
+  html[data-theme='luxury'] .login-luxury__card {
+    width: 100%;
+  }
+}

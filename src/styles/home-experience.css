@@ -1,0 +1,107 @@
+/* Public homepage experience — theme-aware, no per-card JavaScript tilt. */
+.home-3d { --motion-ease: cubic-bezier(.2,.75,.25,1); --motion-border: var(--brand-color-start,var(--primary-color)); }
+.home-3d :is(.service-card,.benefit-card,.portfolio-card,.testimonial-card,.blog-card-4d,.stat-item,.hero-profile) {
+  transition:transform .24s var(--motion-ease),box-shadow .25s ease,border-color .22s ease;
+  will-change:auto; transform-style:flat;
+}
+.home-3d :is(.service-icon,.benefit-icon,.profile-img,.portfolio-image img,.blog-card-image img) { transition:transform .3s var(--motion-ease),filter .2s ease; }
+.home-3d :is(.hero-badge,.section-badge,.badge,.filter-btn,.btn,.portfolio-cta,.portfolio-link) { transition:background .18s ease,color .18s ease,transform .2s var(--motion-ease),box-shadow .2s ease,border-color .2s ease; }
+.home-3d :is(.hero-container,.hero-content) { animation:none; }
+.home-3d .profile-img,.home-3d .profile-img-wrapper,.home-3d .profile-img-wrapper::before,.home-3d .profile-img-wrapper::after { animation:none; }
+.home-3d .stat-number { font-variant-numeric:tabular-nums; }
+.home-3d .portfolio-card:focus-within .portfolio-overlay { opacity:1; }
+.home-3d :is(a,button):focus-visible,.header :is(a,button):focus-visible,.footer a:focus-visible { outline:2px solid var(--primary-color); outline-offset:4px; }
+@media (hover:hover) and (pointer:fine) {
+  .home-3d :is(.service-card,.benefit-card,.portfolio-card,.testimonial-card,.blog-card-4d):hover,
+  .home-3d :is(.service-card,.benefit-card,.portfolio-card,.testimonial-card,.blog-card-4d):focus-within { transform:translateY(-5px); border-color:var(--motion-border); box-shadow:0 16px 32px rgba(64,49,22,.14),0 0 0 1px color-mix(in srgb,var(--motion-border) 25%,transparent); }
+  .home-3d :is(.service-card,.benefit-card):hover :is(.service-icon,.benefit-icon) { transform:translateY(-3px) rotate(-5deg) scale(1.07); }
+  .home-3d :is(.portfolio-card,.blog-card-4d):hover :is(.portfolio-image img,.blog-card-image img) { transform:scale(1.045); }
+  .home-3d .hero-profile:hover .profile-img { transform:scale(1.035); }
+  .home-3d .stat-item:hover { transform:translateY(-3px); }
+  .home-3d :is(.btn,.filter-btn,.portfolio-cta,.portfolio-link,.carousel-arrow:not(:disabled),.hero-badge,.section-badge,.badge):hover { transform:translateY(-2px); box-shadow:0 5px 15px rgba(100,75,28,.12); }
+  .footer a:hover { text-decoration:underline; text-underline-offset:4px; }
+}
+@media (hover:none), (pointer:coarse) {
+  .home-3d :is(.service-card,.benefit-card,.portfolio-card,.testimonial-card,.blog-card-4d,.stat-item,.hero-profile):hover { transform:none; }
+  .home-3d :is(.service-icon,.benefit-icon,.profile-img,.portfolio-image img,.blog-card-image img):hover,.home-3d :is(.portfolio-card,.blog-card-4d):hover img { transform:none; }
+  .home-3d .portfolio-overlay { opacity:0; pointer-events:none; }
+  .home-3d .portfolio-cta { min-height:44px; }
+  .home-3d :is(.btn,.filter-btn,.portfolio-cta,.carousel-arrow:not(:disabled)):active,.header button:active { transform:scale(.97); }
+  .home-3d .blog-card-4d:active { transform:scale(.99); }
+}
+/* Text stays in normal layout and accessibility tree; only visual glyphs are revealed. */
+.viewport-typing { display:block; position:relative; white-space:pre-wrap; overflow-wrap:anywhere; }
+.viewport-typing__full { display:block; }
+.viewport-typing.is-typing .viewport-typing__full { opacity:0; }
+.viewport-typing__visual { position:absolute; inset:0; pointer-events:none; white-space:inherit; overflow-wrap:inherit; }
+.viewport-typing__rest { visibility:hidden; }
+.hero-typing-slot { display:grid; grid-template-columns:minmax(0,1fr); text-align:inherit; }
+.hero-typing-slot > * { grid-area:1/1; min-width:0; overflow-wrap:anywhere; }
+.hero-typing-reserve { visibility:hidden; font-weight:600; }
+.hero-typing-accessible { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+.hero-typing-slot .typed-text { min-width:0; }
+.home-3d .hero-subtitle { overflow-wrap:anywhere; }
+.home-loading-shell { min-height:100svh; display:grid; place-items:center; padding:100px 0 60px; background:var(--bg-primary); }
+.home-loading-inner { display:grid; grid-template-columns:1fr 1fr; align-items:center; gap:48px; }
+.home-loading-copy { display:grid; gap:16px; }
+.home-loading-copy span,.home-loading-avatar { background:color-mix(in srgb,var(--border-color) 55%,var(--bg-primary)); border-radius:12px; }
+.home-loading-copy span { height:22px; width:92%; }
+.home-loading-copy span:nth-child(2) { height:60px; width:98%; }
+.home-loading-copy span:nth-child(4) { width:60%; }
+.home-loading-avatar { width:min(75%,280px); aspect-ratio:1; border-radius:50%; justify-self:center; }
+.home-loading-label { grid-column:1/-1; color:var(--text-secondary); text-align:center; font-size:.85rem; }
+.route-loading { position:fixed; top:0; left:0; width:35%; height:3px; background:var(--primary-gradient); z-index:1000; }
+@media (max-width:768px) {
+  .home-loading-inner { grid-template-columns:1fr; gap:28px; }
+  .home-loading-avatar { width:160px; }
+  .home-3d .hero-typing-slot { min-height:2em; }
+  .home-3d .portfolio-filters .filter-btn { min-height:44px; }
+  .home-3d .mobile-carousel .mobile-carousel__track { margin-inline:0; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .home-3d *, .home-3d *::before,.home-3d *::after { animation-duration:.01ms!important; transition-duration:.01ms!important; scroll-behavior:auto!important; }
+  .home-3d .viewport-typing.is-typing .viewport-typing__full { opacity:1; }
+  .home-3d .viewport-typing__visual { display:none; }
+  .home-3d :is(.service-card,.benefit-card,.portfolio-card,.testimonial-card,.blog-card-4d,.stat-item,.hero-profile):hover { transform:none!important; }
+}
+
+.home-load-error { grid-column:1/-1; text-align:center; max-width:560px; margin:0 auto; }
+.home-load-error p { margin:12px 0 20px; color:var(--text-secondary); }
+
+.viewport-typing__caret { position:relative; display:inline; }
+.viewport-typing__caret::after { content:''; position:absolute; left:1px; top:.12em; height:.95em; width:2px; background:currentColor; }
+
+@media(hover:none),(pointer:coarse) { .home-3d .filter-btn:hover { transform:none; } .home-3d .filter-btn:active { transform:scale(.97); } }
+
+/* Far blocks do not paint; their document geometry, links and text stay intact.
+   The observer clears the attribute ahead of the viewport, not after scroll-in. */
+#main-content.home-3d [data-viewport-away]:not(:focus-within),
+#footer [data-viewport-away]:not(:focus-within) { opacity:0!important; transition:none!important; }
+#main-content.home-3d [data-viewport-away]:not(:focus-within) *,
+#main-content.home-3d [data-viewport-away]:not(:focus-within) *::before,
+#main-content.home-3d [data-viewport-away]:not(:focus-within) *::after,
+#footer [data-viewport-away]:not(:focus-within) * { animation-play-state:paused!important; }
+@supports (content-visibility:auto) and (contain-intrinsic-block-size:auto 100px) {
+  #main-content.home-3d > section[data-viewport-contained]:not(:focus-within) {
+    content-visibility:auto;
+    contain-intrinsic-block-size:auto var(--viewport-intrinsic-block);
+  }
+}
+.company-map-placeholder { display:grid; width:100%; height:100%; place-items:center; background:var(--bg-secondary); color:var(--text-secondary); }
+.company-map-placeholder i { font-size:2rem; }
+@media print {
+  #main-content.home-3d [data-viewport-away], #footer [data-viewport-away] { opacity:1!important; content-visibility:visible!important; }
+  .viewport-typing.is-typing .viewport-typing__full { opacity:1!important; }
+  .viewport-typing__visual { display:none!important; }
+}
+
+
+/* Homepage portfolio: one grid row, compact page navigation above mobile. */
+.portfolio-pagination--home { flex-direction:column; gap:10px; margin-top:24px; }
+.portfolio-page-buttons { display:flex; flex-wrap:nowrap; align-items:center; justify-content:center; gap:6px; max-width:100%; }
+.portfolio-pagination--home .pagination-btn { min-width:40px; height:40px; padding:0 10px; font-variant-numeric:tabular-nums; }
+.portfolio-pagination--home .pagination-btn.active { background:var(--brand-gradient,var(--primary-gradient)); color:#fff; }
+.portfolio-pagination--home .pagination-btn svg { width:20px; height:20px; }
+.portfolio-pagination--home .pagination-btn:focus-visible { outline:2px solid var(--primary-color); outline-offset:3px; }
+.portfolio-pagination--home .pagination-info { margin:0; text-align:center; font-variant-numeric:tabular-nums; }
+@media (max-width:768px) { .portfolio-pagination--home { display:none; } }

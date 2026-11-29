@@ -1,0 +1,22 @@
+# Dependencies / build
+node_modules/
+.vercel/
+dist/
+# Credentials and local CMS data
+.env
+.env.*
+!.env.example
+api/.dev-data.json
+# Temporary logs / debugging artifacts
+*.log
+*.err
+.auditconsole.json
+api/audit-console.json
+
+# Local backups of untracked temporary/debug files
+.local/
+.tmp_*.jsx
+.tmp*.jsx
+.vite-dev.log
+
+api/.dev-data.json.tmp

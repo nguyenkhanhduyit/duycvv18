@@ -1,0 +1,21 @@
+import assert from 'node:assert/strict';
+import {HOME_THEME_FIELDS,normalizeHomeTheme,validateHomeTheme,homeThemeStyle,contrastRatio,homeContrastWarnings} from '../../lib/homeTheme.js';
+import {buildHomeBootstrap,buildBlogListBootstrap} from '../../lib/pageBootstrap.js';
+import {mergeWebsiteDataDefaults} from '../../lib/defaultWebsiteData.js';
+import {localizeWebsiteData} from '../../src/utils/localizeData.js';
+const cases=[];function check(name,fn){fn();cases.push(name);console.log('PASS',name);}
+const theme=normalizeHomeTheme({enabled:true,colors:{pageBackground:'#112233',cardBackground:'#223344',text:'#FFFFFF',accentStart:'#884422'}});
+check('23 distinct fields',()=>assert.equal(new Set(HOME_THEME_FIELDS.map(f=>f[0])).size,23));
+check('legacy mode disabled',()=>assert.equal(normalizeHomeTheme().enabled,false));
+check('legacy gradient preserved for initial controls',()=>assert.equal(normalizeHomeTheme(null,{start:'#123456',end:'#abcdef'}).colors.accentStart,'#123456'));
+check('valid theme accepted',()=>assert.ok(validateHomeTheme(theme)));
+check('CSS injection rejected',()=>assert.equal(validateHomeTheme({...theme,colors:{...theme.colors,text:'red; background:url(x)'}}),false));
+check('unknown field excluded and bad HEX normalized',()=>{const t=normalizeHomeTheme({enabled:true,colors:{unknown:'x',text:'javascript:foo'}});assert.equal(t.colors.unknown,undefined);assert.equal(t.colors.text,'#2d2a26');});
+check('CSS variables mapped correctly',()=>{assert.equal(homeThemeStyle(theme)['--home-page-background'],'#112233');assert.equal(homeThemeStyle(theme)['--home-text'],'#ffffff');assert.equal(Object.keys(homeThemeStyle(theme)).length,23);});
+check('disabled theme has no override',()=>assert.equal(homeThemeStyle({...theme,enabled:false}),undefined));
+check('contrast ratio black white',()=>assert.equal(contrastRatio('#000000','#ffffff'),21));
+check('low contrast warning',()=>assert.ok(homeContrastWarnings({enabled:true,colors:{text:'#ffffff',cardBackground:'#ffffff'}}).some(x=>x.includes('Chữ chính trên nền card'))));
+check('merged data preserves appearance',()=>assert.deepEqual(mergeWebsiteDataDefaults({homeTheme:theme}).homeTheme,theme));
+check('home bootstrap preserves appearance but blog bootstrap excludes it',()=>{const data={homeTheme:theme,settings:{secret:'x'},blog:{posts:[]}};const home=buildHomeBootstrap(data,'/',{});assert.deepEqual(home.data.homeTheme,theme);assert.equal(home.data.settings,undefined);assert.equal(buildBlogListBootstrap(data,'/blog').data.homeTheme,undefined);});
+check('same theme across locales',()=>{const data=mergeWebsiteDataDefaults({homeTheme:theme});for(const locale of ['vi','en','zh','ja','ko'])assert.deepEqual(localizeWebsiteData(data,locale).homeTheme,theme);});
+console.log(`${cases.length}/${cases.length} passed`);

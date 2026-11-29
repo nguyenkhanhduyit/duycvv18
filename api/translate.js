@@ -1,0 +1,7 @@
+import { kv } from '@vercel/kv';
+import { guardApiRequest } from '../lib/apiSecurity.js';
+import { requireStoredCms } from '../lib/publicReadiness.js';
+import { mergeWebsiteDataDefaults } from '../lib/defaultWebsiteData.js';
+import { automaticTranslation } from '../lib/translationConfig.js';
+import { translatePublicPage } from '../lib/googleTranslation.js';
+export default async function handler(req,res){res.setHeader('X-Robots-Tag','noindex, nofollow');res.setHeader('Cache-Control','no-store');const guard=await guardApiRequest(req,res,{scope:'api_translate',methods:['GET']});if(guard.handled)return;try{const q=new URL(req.url||'/','http://localhost').searchParams;const lang=String(req.query?.lang||q.get('lang')||''),path=String(req.query?.path||q.get('path')||'/'),search=String(req.query?.search||q.get('search')||'');if(path.length>512||search.length>80)return res.status(400).json({success:false,error:'URL không hợp lệ.'});const raw=await kv.get('website_data');const stored=typeof raw==='string'?JSON.parse(raw):raw;requireStoredCms(stored);if(!automaticTranslation(stored))return res.status(403).json({success:false,error:'Google Dịch đang tắt.'});const result=await translatePublicPage({data:mergeWebsiteDataDefaults(stored),lang,path,search,store:kv});return res.status(200).json({success:true,lang,...result});}catch(error){console.warn('[translation]',error?.name);return res.status(503).json({success:false,error:'Dịch tự động chưa khả dụng. Vui lòng sử dụng bản tiếng Việt hoặc thử lại sau.'});}}

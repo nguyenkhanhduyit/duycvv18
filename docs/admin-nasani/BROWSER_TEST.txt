@@ -1,0 +1,16 @@
+PASS: Mặc định 10 dòng
+PASS: Trang sau hiển thị STT 11
+PASS: Trang cuối 3 dòng
+PASS: Nút trang cuối disabled
+PASS: Đổi limit 50 về trang đầu
+PASS: Tìm không dấu đúng bản ghi 103
+PASS: Callback sửa dùng index thật
+PASS: Xóa trong bộ dữ liệu test giữ bộ lọc
+PASS: Bỏ lọc về trang đầu
+PASS: Callback thêm mới
+PASS: Không tràn viewport 320px
+PASS: Không tràn viewport 390px
+PASS: Không tràn viewport 768px
+PASS: Không tràn viewport 1440px
+PASS: Không lỗi runtime component
+15/15 PASS

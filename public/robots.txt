@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+Allow: /api/data$
+Allow: /api/site-lock$
+
+Sitemap: https://www.nguyenkhanhduyit.site/sitemap.xml

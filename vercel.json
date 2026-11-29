@@ -1,0 +1,220 @@
+{
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "functions": {
+    "api/data.js": {
+      "maxDuration": 10
+    },
+    "api/visitors.js": {
+      "maxDuration": 10
+    },
+    "api/sitemap.js": {
+      "maxDuration": 10
+    },
+    "api/cloudinary-sign.js": {
+      "maxDuration": 10
+    },
+    "api/blog-view.js": {
+      "maxDuration": 10
+    },
+    "api/feed.js": {
+      "maxDuration": 10
+    },
+    "api/admin-login.js": {
+      "maxDuration": 10
+    },
+    "api/site-lock.js": {
+      "maxDuration": 10
+    },
+    "api/admin-password.js": {
+      "maxDuration": 10
+    },
+    "api/admin-logout.js": {
+      "maxDuration": 10
+    },
+    "api/translate.js": {
+      "maxDuration": 30
+    }
+  },
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "SAMEORIGIN"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(), geolocation=()"
+        },
+        {
+          "key": "Strict-Transport-Security",
+          "value": "max-age=63072000; includeSubDomains; preload"
+        },
+        {
+          "key": "X-DNS-Prefetch-Control",
+          "value": "off"
+        },
+        {
+          "key": "Cross-Origin-Opener-Policy",
+          "value": "same-origin-allow-popups"
+        },
+        {
+          "key": "Cross-Origin-Resource-Policy",
+          "value": "same-site"
+        },
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'; img-src 'self' data: https: blob:; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; script-src 'self' 'unsafe-inline' https:; connect-src 'self' https: wss:; frame-src 'self' https:; media-src 'self' https: blob:; object-src 'none'"
+        }
+      ]
+    },
+    {
+      "source": "/admin/:path*",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "no-store"
+        }
+      ]
+    },
+    {
+      "source": "/assets/seo-shell.html",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=0, must-revalidate"
+        }
+      ]
+    },
+    {
+      "source": "/admin",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "no-store"
+        }
+      ]
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/api/translate",
+      "destination": "/api/translate.js"
+    },
+    {
+      "source": "/api/data",
+      "destination": "/api/data.js"
+    },
+    {
+      "source": "/api/visitors",
+      "destination": "/api/visitors.js"
+    },
+    {
+      "source": "/api/sitemap",
+      "destination": "/api/sitemap.js"
+    },
+    {
+      "source": "/api/cloudinary-sign",
+      "destination": "/api/cloudinary-sign.js"
+    },
+    {
+      "source": "/api/blog-view",
+      "destination": "/api/blog-view.js"
+    },
+    {
+      "source": "/api/admin-login",
+      "destination": "/api/admin-login.js"
+    },
+    {
+      "source": "/api/admin-logout",
+      "destination": "/api/admin-logout.js"
+    },
+    {
+      "source": "/api/admin-password",
+      "destination": "/api/admin-password.js"
+    },
+    {
+      "source": "/api/site-lock",
+      "destination": "/api/site-lock.js"
+    },
+    {
+      "source": "/sitemap.xml",
+      "destination": "/api/sitemap.js"
+    },
+    {
+      "source": "/feed.xml",
+      "destination": "/api/feed.js"
+    },
+    {
+      "source": "/((?!api/|assets/|img/|robots\\.txt|manifest\\.webmanifest|favicon\\.ico).*)",
+      "destination": "/index.html"
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "nguyenkhanhduyit.site"
+        }
+      ],
+      "destination": "https://www.nguyenkhanhduyit.site/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/index.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/blog.html",
+      "destination": "/blog",
+      "permanent": true
+    },
+    {
+      "source": "/blog-post.html",
+      "has": [
+        {
+          "type": "query",
+          "key": "slug",
+          "value": "(?<slug>.*)"
+        }
+      ],
+      "destination": "/blog/:slug",
+      "permanent": true
+    },
+    {
+      "source": "/admin.html",
+      "destination": "/admin",
+      "permanent": true
+    },
+    {
+      "source": "/admin-dashboard.html",
+      "destination": "/admin/dashboard",
+      "permanent": true
+    }
+  ]
+}

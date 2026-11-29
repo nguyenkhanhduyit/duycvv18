@@ -1,0 +1,27 @@
+[
+  {
+    "name": "local404-1440",
+    "width": 1440,
+    "height": 900,
+    "url": "http://127.0.0.1:5173/khong-ton-tai-xyz",
+    "fullPage": true,
+    "script": "(() => { const R=e=>{if(!e)return null;const r=e.getBoundingClientRect();return {x:Math.round(r.x),y:Math.round(r.y),w:Math.round(r.width),h:Math.round(r.height)};}; const cs=e=>{if(!e)return null;const s=getComputedStyle(e);return {fs:s.fontSize,fam:s.fontFamily,fw:s.fontWeight,lh:s.lineHeight,color:s.color,margin:s.margin,padding:s.padding};}; const cont=document.querySelector('.page_404 .container'); const bg=document.querySelector('.four_zero_four_bg'); return JSON.stringify({vw:innerWidth,sw:document.documentElement.scrollWidth,cw:document.documentElement.clientWidth,cont:R(cont),contS:cs(cont),row:R(document.querySelector('.page_404 .row')),col12:R(document.querySelector('.page_404 .col-sm-12')),col10:R(document.querySelector('.page_404 .col-sm-10')),bg:R(bg),bgS:bg?{size:getComputedStyle(bg).backgroundSize,pos:getComputedStyle(bg).backgroundPosition,img:getComputedStyle(bg).backgroundImage.slice(0,60),rep:getComputedStyle(bg).backgroundRepeat}:null,h1:R(document.querySelector('.page_404 h1')),h1S:cs(document.querySelector('.page_404 h1')),box:R(document.querySelector('.contant_box_404')),h3:R(document.querySelector('.contant_box_404 h3')),h3S:cs(document.querySelector('.contant_box_404 h3')),p:R(document.querySelector('.contant_box_404 p')),pS:cs(document.querySelector('.contant_box_404 p')),a:R(document.querySelector('.link_404')),aS:cs(document.querySelector('.link_404')),sec:cs(document.querySelector('.page_404'))}); })()"
+  },
+  {
+    "name": "local404-390",
+    "width": 390,
+    "height": 844,
+    "mobile": true,
+    "url": "http://127.0.0.1:5173/khong-ton-tai-xyz",
+    "fullPage": true,
+    "script": "(() => { const R=e=>{if(!e)return null;const r=e.getBoundingClientRect();return {x:Math.round(r.x),y:Math.round(r.y),w:Math.round(r.width),h:Math.round(r.height)};}; const cs=e=>{if(!e)return null;const s=getComputedStyle(e);return {fs:s.fontSize,fw:s.fontWeight,lh:s.lineHeight,margin:s.margin,padding:s.padding};}; const cont=document.querySelector('.page_404 .container'); const bg=document.querySelector('.four_zero_four_bg'); return JSON.stringify({vw:innerWidth,sw:document.documentElement.scrollWidth,cw:document.documentElement.clientWidth,cont:R(cont),contS:cs(cont),col10:R(document.querySelector('.page_404 .col-sm-10')),bg:R(bg),h1:R(document.querySelector('.page_404 h1')),h1S:cs(document.querySelector('.page_404 h1')),h3:R(document.querySelector('.contant_box_404 h3')),a:R(document.querySelector('.link_404'))}); })()"
+  },
+  {
+    "name": "ref404-980",
+    "width": 980,
+    "height": 900,
+    "url": "https://suaxediennangluongxanh.com/khong-ton-tai-xyz",
+    "fullPage": true,
+    "script": "(() => { const R=e=>{if(!e)return null;const r=e.getBoundingClientRect();return {x:Math.round(r.x),y:Math.round(r.y),w:Math.round(r.width),h:Math.round(r.height)};}; const cs=e=>{if(!e)return null;const s=getComputedStyle(e);return {fs:s.fontSize,fam:s.fontFamily,fw:s.fontWeight,lh:s.lineHeight,color:s.color,margin:s.margin,padding:s.padding};}; const cont=document.querySelector('.page_404 .container'); const bg=document.querySelector('.four_zero_four_bg'); return JSON.stringify({vw:innerWidth,sw:document.documentElement.scrollWidth,cw:document.documentElement.clientWidth,cont:R(cont),contS:cs(cont),row:R(document.querySelector('.page_404 .row')),col12:R(document.querySelector('.col-sm-12')),col10:R(document.querySelector('.col-sm-10')),bg:R(bg),bgS:bg?{size:getComputedStyle(bg).backgroundSize,pos:getComputedStyle(bg).backgroundPosition,img:getComputedStyle(bg).backgroundImage.slice(0,60),rep:getComputedStyle(bg).backgroundRepeat}:null,h1:R(document.querySelector('h1')),h1S:cs(document.querySelector('h1')),box:R(document.querySelector('.contant_box_404')),h3:R(document.querySelector('.contant_box_404 h3')),h3S:cs(document.querySelector('.contant_box_404 h3')),p:R(document.querySelector('.contant_box_404 p')),pS:cs(document.querySelector('.contant_box_404 p')),a:R(document.querySelector('.link_404')),aS:cs(document.querySelector('.link_404')),sec:cs(document.querySelector('.page_404'))}); })()"
+  }
+]

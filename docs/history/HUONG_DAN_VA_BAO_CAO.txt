@@ -1,0 +1,44 @@
+﻿ADMIN LOGIC UPGRADE — 28/11/2026
+Cơ sở: nguyenkhanhduyit2.rar + dự án tham chiếu nguyen_thi_hue_1939926_1793602523.zip.
+
+CÁCH ÁP DỤNG
+- Sao lưu hoặc commit Git hiện tại. Ghi đè đúng 9 file trong ZIP vào đường dẫn tương ứng. Không ghi đè toàn dự án.
+- Giữ bản hotfix đăng nhập/typing đã bàn giao trước đó. Đặc biệt lib/apiSecurity.js phải import resolveAllowedOrigins. Bản này không chứa 4 file hotfix trước.
+- Nếu đã tự sửa các file này sau khi nén RAR, so sánh diff và hợp nhất thay vì ghi đè máy móc.
+- Không thay .env, database, domain, Cloudinary; không thêm dependency mới.
+- API /api/data và adminCore.js phải triển khai cùng nhau; admin đọc /api/data?admin=1, server yêu cầu cookie Admin hợp lệ và trả admin:true.
+- Chạy npm ci (nếu cần), npm run build. Kiểm thử Preview/Staging, rồi deploy.
+
+THAM CHIẾU ĐÃ ĐỌC
+1. src/Routes/admin.php — NASANIPHP 8.5, middleware LoginAdmin/PermissionAdmin.
+2. src/Views/admin/layout.blade.php, layout/navbar.blade.php — layout dùng chung, thanh công cụ, tìm kiếm.
+3. src/Views/admin/component/content.blade.php — textarea theo ngôn ngữ, CKEditor, chặn ảnh base64 khi paste.
+4. assets/admin/ckeditor/config.js — CodeMirror htmlmixed, allowedContent, CKFinder, đếm từ/ký tự.
+5. src/Views/admin/news/man/add.blade.php, man.blade.php — form theo module, SEO, ảnh, trạng thái.
+6. src/Views/admin/component/buttonAdd.blade.php — Lưu, Lưu tại trang, Làm lại, Thoát; bảo toàn tham số danh mục/trang.
+7. src/Views/admin/component/inputSearch.blade.php, src/Controllers/Admin/NewsController.php — tìm kiếm theo module, lọc trước phân trang; luồng save xử lý nội dung, SEO, slug.
+8. src/Views/admin/component/seo.blade.php, component/cksource/index.blade.php — SEO, thư viện file.
+Không sao chép PHP, CKEditor/CKFinder, .env, SQL hoặc dữ liệu khách hàng từ mẫu.
+
+FILE VÀ VỊ TRÍ SỬA
+1. src/components/admin/RichTextEditor.jsx: thay editor, 3 mode chữ rõ ràng; source là giá trị trực tiếp, mặc định Mã HTML; preview không làm thay đổi source; paste trực quan lọc HTML; toolbar, preview mobile.
+2. src/styles/admin-blog-editor.css: bổ sung khối rte-v2 cuối file, nút rõ và responsive.
+3. src/utils/sanitizeHtml.js: ALLOWED_TAGS, SAFE_STYLE_PROPS, isSafeContentUrl, appendSafe — thêm thẻ semantic/thuộc tính CSS an toàn, không ép nofollow mọi liên kết. Thẻ style/script và iframe không được render; source gốc vẫn lưu. Không hỗ trợ CSS tùy ý hay full HTML document; cần bộ xử lý CSS scoped riêng nếu muốn.
+4. src/pages/admin/AdminBlogEditorPage.jsx: load effect, savePost, handleReset, handleGenerateSchema, toolbar, trạng thái xuất bản, RichTextEditor, header/sidebar. Sửa luồng load lỗi, chống click lưu trùng, khóa form lúc lưu, Lưu tại trang đổi URL /new sang ID đã lưu, toast không reload, schema chỉ tạo vào form, cảnh báo chưa lưu ở nút Thoát/Dashboard/sidebar và refresh. Mặc định bài mới vẫn Xuất bản như trước; chọn Bản nháp nếu cần. Không tự động publish khi tạo Schema. Back/forward trình duyệt và mọi đường điều hướng chưa được kiểm thử đầy đủ.
+5. src/admin/services/adminCore.js: loadWebsiteData/invalidateAdminDataCache/saveWebsiteData — yêu cầu đọc Admin có xác thực; chặn save khi chưa có dữ liệu server đã xác minh. copyMediaUrl chờ clipboard; deleteMediaItem chỉ báo thành công sau server xác nhận (chỉ xóa metadata thư viện, không xóa Cloudinary).
+6. src/admin/services/adminVip.js: initVipSearch — lọc menu không dấu, chỉ Enter với một kết quả mới điều hướng, trạng thái trống.
+7. src/components/admin/AdminHeader.jsx: search effect, ô search, goToSection — sửa Ctrl+/, clear, header điều hướng từ trang editor.
+8. api/data.js: GET — công khai chỉ trả bài đã xuất bản; admin=1 kiểm tra cookie, trả dữ liệu đầy đủ trừ mật khẩu. POST giữ nguyên luồng lưu trước.
+9. scripts/dev/dev-stub-server.mjs: đồng bộ hành vi GET public/admin cho môi trường phát triển.
+
+KIỂM THỬ THỰC TẾ TRONG SANDBOX
+- Parse TypeScript parser: 129/129 JS/JSX/MJS/CJS; PostCSS 18/18 CSS.
+- Chromium: 10/10 kiểm tra sanitizer và search trên DOM độc lập (không phải toàn ứng dụng React).
+- API data: mock KV + cookie HMAC thật, public không thấy bài nháp, admin không cookie 401, admin có cookie thấy cả bài nháp, public có cookie vẫn chỉ thấy public, lưu lại, đọc HTML đúng, bảo toàn mật khẩu server. Dùng hotfix apiSecurity.js trước đó trong môi trường test.
+- Build: BLOCKED: vite chưa được cài trong sandbox. React E2E, production Vercel, Cloudinary, Redis thật, toàn bộ responsive Admin chưa xác minh.
+
+HẠNG MỤC CÒN LẠI
+- Cần refactor CRUD module sang từng endpoint/record thay vì POST toàn bộ JSON; chống ghi đè đồng thời bằng revision/CAS; tách quản lý media; xử lý reference khi xóa; rà soát các hàm add/delete cũ còn bỏ qua kết quả save.
+- Server-side HTML sanitization chuyên nghiệp, quản lý CSS scoped, video/embed allowlist, editor chuẩn (có thể lựa chọn CKEditor/Tiptap theo license), tích hợp media trong nội dung, code highlight/line numbers.
+- Kiểm thử từng module, keyboard, dark mode, mobile sidebar, route back/forward, offline, cookie hết hạn, save draft/publish, SEO preview. Không tuyên bố Admin hoàn thiện 100%.
+- Dự án mẫu đã được đọc theo các khu vực liên quan; chưa chạy PHP/MySQL hay kiểm tra toàn bộ 12.330 entry.

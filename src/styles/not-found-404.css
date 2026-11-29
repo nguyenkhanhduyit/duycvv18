@@ -1,0 +1,169 @@
+/* ========================================
+   TRANG 404 — bản sao 1:1 từ trang tham chiếu
+   https://suaxediennangluongxanh.com/khong-ton-tai-xyz
+
+   Trang tham chiếu dùng Bootstrap 3.3.7 + 1 style inline:
+     .page_404 { padding:40px 0; background:#fff; font-family:'Arvo',serif;
+                 min-height:100vh; display:flex; align-items:center; justify-content:center; }
+     .four_zero_four_bg { background-image:url(...dribbble_1.gif); height:400px; background-position:center; }
+     .four_zero_four_bg h1 { font-size:80px; }
+     .link_404 { color:#fff!important; padding:10px 20px; background:#39ac31; margin:20px 0; display:inline-block; }
+     .contant_box_404 { margin-top:-50px; }
+
+   LƯU Ý: ảnh nền KHÔNG dùng `background-size: cover` (reference không set size)
+   → ảnh 800x600 bị crop tâm trong khung, phải giữ `background-size: auto`.
+   ======================================== */
+
+.page_404 {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 0;
+  background: #ffffff;
+  color: #333333;
+  font-family: 'Arvo', Georgia, 'Times New Roman', serif;
+  font-size: 14px;
+  line-height: 20px;
+}
+
+/* --- Bootstrap 3 grid: .container ---
+   Ghi đè `.container` global của theme (max-width/padding) để khớp Bootstrap 3. */
+.page_404 .container {
+  position: relative;
+  width: 100%;
+  max-width: none;
+  margin: 0 auto;
+  padding-right: 15px !important;
+  padding-left: 15px !important;
+}
+
+.page_404 .row {
+  margin-right: -15px;
+  margin-left: -15px;
+}
+
+/* --- Bootstrap 3 grid: .col-sm-12 (cha) --- */
+.page_404 .col-sm-12 {
+  position: relative;
+  min-height: 1px;
+  padding-right: 15px;
+  padding-left: 15px;
+}
+
+/* --- Bootstrap 3 grid: .col-sm-10 + .col-sm-offset-1 (con) --- */
+.page_404 .col-sm-10 {
+  position: relative;
+  min-height: 1px;
+  padding-right: 15px;
+  padding-left: 15px;
+}
+
+@media (min-width: 768px) {
+  .page_404 .container {
+    width: 750px;
+  }
+
+  .page_404 .col-sm-12 {
+    float: left;
+    width: 100%;
+  }
+
+  .page_404 .col-sm-10 {
+    float: left;
+    width: 83.33333333%;
+  }
+
+  .page_404 .col-sm-offset-1 {
+    margin-left: 8.33333333%;
+  }
+}
+
+@media (min-width: 992px) {
+  .page_404 .container {
+    width: 970px;
+  }
+}
+
+@media (min-width: 1200px) {
+  .page_404 .container {
+    width: 1170px;
+  }
+}
+
+/* Bản tham chiếu dùng font Arvo cho toàn bộ trang (kể cả tiêu đề).
+   Dùng `!important` để thắng rule heading font của theme chính. */
+.page_404 h1,
+.page_404 h2,
+.page_404 h3,
+.page_404 h4,
+.page_404 p,
+.page_404 a {
+  font-family: 'Arvo', Georgia, 'Times New Roman', serif !important;
+}
+
+.page_404 .text-center {
+  text-align: center;
+}
+
+.page_404 img {
+  width: 100%;
+}
+
+.page_404 .four_zero_four_bg {
+  height: 400px;
+  background-image: url('/img/404-bg.gif');
+  background-position: center;
+  /* Reference không khai báo background-repeat → mặc định `repeat`. */
+  background-repeat: repeat;
+  background-size: auto;
+  text-align: center;
+}
+
+.page_404 .four_zero_four_bg h1 {
+  margin: 20px 0 10px;
+  font-size: 80px;
+  font-weight: 500;
+  line-height: 1.1;
+  color: #333333;
+}
+
+.page_404 .contant_box_404 {
+  margin-top: -50px;
+  text-align: center;
+}
+
+/* Bootstrap `.h2` (reference dùng class này cho <h3>) */
+.page_404 .contant_box_404 h3 {
+  margin: 20px 0 10px;
+  font-size: 30px;
+  font-weight: 500;
+  line-height: 1.1;
+  color: #333333;
+}
+
+.page_404 .contant_box_404 p {
+  margin: 0 0 10px;
+  font-size: 14px;
+  line-height: 20px;
+  color: #333333;
+}
+
+.page_404 .link_404 {
+  display: inline-block;
+  margin: 20px 0;
+  padding: 10px 20px;
+  background: #39ac31;
+  color: #ffffff !important;
+  font-size: 14px;
+  line-height: 20px;
+  text-decoration: none;
+  border: 0;
+  border-radius: 0;
+}
+
+.page_404 .link_404:hover,
+.page_404 .link_404:focus {
+  color: #ffffff !important;
+  text-decoration: underline;
+}

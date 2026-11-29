@@ -1,0 +1,16 @@
+import { normalizeSearch } from './moduleCatalog.js';
+import { pageModel,renderNasaniPagination } from './nasaniPagination.js';
+// Table adapter for existing index-based content lists. It never writes data itself.
+export function filterRecordRows(items,query){const q=normalizeSearch(query);return items.map((item,index)=>({item,index})).filter(({item})=>!q||normalizeSearch([item.title,item.author,item.category,item.description,item.text,item.role].join(' ')).includes(q));}
+export function renderNasaniRecordList(host,items,state,{active=0,onEdit,onAdd,onDelete}){
+ const make=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e;};
+ const button=(text,cls,fn)=>{const b=make('button',cls,text);b.type='button';b.onclick=fn;return b;};
+ host.replaceChildren();host.className='nas-record-list';
+ const toolbar=make('div','nas-list-toolbar');toolbar.append(button('+ Thêm mới','nas-btn nas-add',onAdd));
+ const filters=make('div','nas-list-filters');const search=make('input','v3-filter-control');search.type='search';search.placeholder='Tìm kiếm…';search.setAttribute('aria-label','Tìm kiếm danh sách');search.value=state.query||'';const searchWrap=make('div','nas-search-field');searchWrap.append(search);filters.append(searchWrap);filters.append(button('Đặt lại','nas-btn nas-neutral',()=>{search.value='';state.query='';state.page=1;draw();}));toolbar.append(filters);host.append(toolbar);
+ const card=make('div','nas-record-table-card');const table=make('table','nas-record-table');const head=make('thead'),hr=make('tr');for(const title of ['STT','Tiêu đề','Hình ảnh','Thao tác'])hr.append(make('th','',title));head.append(hr);table.append(head);const tbody=make('tbody');table.append(tbody);card.append(table);host.append(card);const pager=make('div','nas-record-pager');host.append(pager);
+ function draw(){const rows=filterRecordRows(items,state.query);const m=pageModel(rows.length,state.page,state.limit);state.page=m.page;state.limit=m.limit;tbody.replaceChildren();if(!rows.length){const row=make('tr'),td=make('td','v3-empty','Không có nội dung phù hợp.');td.colSpan=4;row.append(td);tbody.append(row);}else for(const {item,index} of rows.slice(m.first-1,m.end)){
+   const row=make('tr',active===index+1?'nas-record-active':'');row.append(make('td','nas-stt',String(index+1)));const title=make('td','nas-title');title.append(button(item.title||item.author||`Mục ${index+1}`,'nas-title-link',()=>onEdit(index+1)));if(item.category||item.role)title.append(make('small','nas-record-subtitle',item.category||item.role));row.append(title);const imgCell=make('td','nas-thumb');const image=String(item.image||item.avatar||'');if(/^(https?:\/\/|\/(?!\/))/.test(image)){const img=make('img');img.src=image;img.alt='';img.loading='lazy';imgCell.append(img);}else imgCell.textContent='—';row.append(imgCell);const actions=make('td','nas-record-actions');actions.append(button('Sửa','nas-btn nas-record-edit',()=>onEdit(index+1)),button('Xóa','nas-btn nas-record-delete',()=>onDelete(index)));row.append(actions);tbody.append(row);
+ }renderNasaniPagination(pager,m.total,m.page,m.limit,p=>{state.page=p;draw();},limit=>{state.limit=limit;state.page=1;draw();});}
+ search.oninput=()=>{state.query=search.value;state.page=1;draw();};draw();
+}

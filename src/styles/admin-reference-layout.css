@@ -1,0 +1,3128 @@
+/* ========================================
+   ADMIN REFERENCE LAYOUT
+   Bố cục sao chép 100% từ trang quản trị tham chiếu
+   (Tabler / Sneat) — đã đo trực tiếp computed style trên
+   https://suaxediennangluongxanh.com/admin sau khi đăng nhập.
+
+   Giá trị chính đã đối chiếu:
+     • Sidebar cố định  : 260px, z-index 1050, nền #fff,
+                          shadow 0 2px 4px rgba(165,163,174,.88)
+     • Navbar tách rời  : fixed, top 16px, left 284px, right 24px,
+                          height 62px, bg rgba(255,255,255,.95),
+                          blur(6px), radius 6px
+     • Content           : padding 24px, gutter row -12px / col 12px
+     • Card             : radius 6px, shadow 0 2px 4px rgba(...,.88),
+                          header padding 12px 20px, body padding 20px
+     • Menu active      : chữ đỏ #c02026, KHÔNG có gradient
+     • Menu group title : 13px/700, uppercase, màu #c02026
+     • Form control     : 14px, border 1px rgba(153,153,153,.52), radius 6px
+     • Button           : #c02026, radius 6px, shadow 0 2px 4px rgba(...,.3)
+
+   File import SAU CÙNG, dùng tiền tố `html[data-theme='luxury'] body.admin-luxury`
+   để đảm bảo specificity cao hơn các rule theme cũ.
+   ======================================== */
+
+:root {
+  --ref-sidebar-w: 260px;
+  --ref-navbar-h: 62px;
+  --ref-navbar-gap: 16px;
+  --ref-gutter: 24px;
+  /* layout-page padding-top 62px + container margin-top 14.4px + padding 24px = 100.4px */
+  --ref-content-top: 100.4px;
+  --ref-primary: #c02026;
+  --ref-primary-rgb: 192, 32, 38;
+  --ref-primary-hover: #af424f;
+  --ref-primary-hover-border: #993a45;
+  --ref-primary-subtle: #f8dde0;
+  --ref-success: #009d3f;
+  --ref-body-bg: #f8f7fa;
+  --ref-surface: #ffffff;
+  --ref-text: #6f6b7d;
+  --ref-text-strong: #5d596c;
+  --ref-text-muted: #93909e;
+  --ref-text-faint: #a5a3ae;
+  --ref-border: rgba(153, 153, 153, 0.52);
+  --ref-border-soft: #e5e7eb;
+  --ref-subtle-bg: #f4f3fe;
+  --ref-radius: 6px;
+  --ref-radius-sm: 4px;
+  --ref-shadow: 0 2px 4px rgba(165, 163, 174, 0.88);
+  --ref-shadow-btn: 0 2px 4px rgba(165, 163, 174, 0.3);
+  --ref-shadow-menu: 0 4px 16px rgba(165, 163, 174, 0.45);
+  --ref-shadow-lg: 0 1px 8px rgba(165, 163, 174, 0.83);
+  --ref-navbar-bg: rgba(255, 255, 255, 0.95);
+  --ref-nav-item: #7d7d7d;
+  --ref-nav-item-hover: var(--ref-text);
+  --ref-hover-bg: rgba(75, 70, 92, 0.04);
+  --ref-font: 'Public Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Oxygen,
+    Ubuntu, Cantarell, 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
+}
+
+html[data-theme='luxury'] body.admin-luxury {
+  --lux-bg: var(--ref-body-bg);
+  --lux-bg-soft: var(--ref-body-bg);
+  --lux-panel: var(--ref-surface);
+  --lux-panel-muted: var(--ref-subtle-bg);
+  --lux-gold: var(--ref-primary);
+  --lux-gold-light: var(--ref-primary-subtle);
+  --lux-gold-dark: var(--ref-primary-hover);
+  --lux-ink: var(--ref-text-strong);
+  --lux-muted: var(--ref-text);
+  --lux-border: var(--ref-border);
+  --lux-shadow: var(--ref-shadow);
+  --lux-radius: var(--ref-radius);
+  --lux-font-display: var(--ref-font);
+  --lux-font-body: var(--ref-font);
+
+  background: var(--ref-body-bg);
+  background-image: none;
+  color: var(--ref-text);
+  font-family: var(--ref-font);
+  font-size: 14px;
+  line-height: 1.47;
+  -webkit-font-smoothing: antialiased;
+}
+
+html[data-theme='luxury'] body.admin-luxury * {
+  font-family: var(--ref-font);
+}
+
+html[data-theme='luxury'] body.admin-luxury::before {
+  display: none !important;
+}
+
+/* ========================================
+   1. SIDEBAR CỐ ĐỊNH 260px
+   ======================================== */
+
+html[data-theme='luxury'] body.admin-luxury .admin-sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: var(--ref-sidebar-w);
+  max-width: var(--ref-sidebar-w);
+  height: 100vh;
+  max-height: 100vh;
+  z-index: 1050;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  background: var(--ref-surface);
+  border: 0;
+  border-radius: 0;
+  box-shadow: var(--ref-shadow);
+  overflow: hidden;
+  transition: transform 0.3s ease;
+}
+
+/* --- Brand header (cao 104px, canh giữa) --- */
+html[data-theme='luxury'] body.admin-luxury .admin-sidebar__brand {
+  flex: 0 0 auto;
+  height: 104px;
+  min-height: 104px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0 8px 0 15px;
+  margin: 0;
+  background: var(--ref-surface);
+  border: 0;
+  position: relative;
+  overflow: hidden;
+}
+
+html[data-theme='luxury'] body.admin-luxury .admin-sidebar__brand .app-brand-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  max-width: 100%;
+  min-height: 1px;
+}
+
+html[data-theme='luxury'] body.admin-luxury .admin-sidebar__brand .app-brand-logo {
+  display: block;
+  flex-grow: 0;
+  flex-shrink: 0;
+  overflow: hidden;
+  min-height: 1px;
+  padding: 0 10px;
+}
+
+html[data-theme='luxury'] body.admin-luxury .admin-sidebar__brand .app-brand-logo img {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: 104px;
+  object-fit: contain;
+  object-position: center;
+}
+
+/* Fade trắng ở đáy sidebar (giống ::after của bản tham chiếu) */
+html[data-theme='luxury'] body.admin-luxury .admin-sidebar::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 60px;
+  pointer-events: none;
+  background: linear-gradient(0deg, #fff 20%, rgba(255, 255, 255, 0) 100%);
+}
+
+/* Nút đóng menu (mobile offcanvas) */
+html[data-theme='luxury'] body.admin-luxury .admin-sidebar-toggle {
+  display: none !important;
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 22px;
+  height: 22px;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: #7d7d7d;
+  font-size: 1.375rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+html[data-theme='luxury'] body.admin-luxury .admin-sidebar-toggle:hover {
+  color: var(--ref-primary);
+}
+
+/* --- Menu scroll --- */
+html[data-theme='luxury'] body.admin-luxury .admin-nav {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  display: block;
+  padding: 4px 0 50px;
+  margin: 0;
+  /* Ẩn thanh cuộn để giữ nguyên bề rộng 260px (giống bản tham chiếu) */
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+html[data-theme='luxury'] body.admin-luxury .admin-nav::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+}
+
+html[data-theme='luxury'] body.admin-luxury .menu-inner-shadow {
+  position: absolute;
+  inset: 55px auto auto;
+  width: 100%;
+  height: 60px;
+  pointer-events: none;
+  background: linear-gradient(rgba(255, 255, 255, 0) 0%, #fff 100%);
+  opacity: 0;
+}
+
+/* --- Tiêu đề nhóm (đỏ, in hoa, 13px/700) --- */
+html[data-theme='luxury'] body.admin-luxury .menu-header {
+  padding: 10px 10px 0 15px;
+  margin: 0;
+  display: block;
+}
+
+html[data-theme='luxury'] body.admin-luxury .menu-header + .menu-header {
+  padding-top: 10px;
+}
+
+html[data-theme='luxury'] body.admin-luxury .menu-title {
+  display: flex;
+  align-items: center;
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--ref-primary);
+  text-decoration: none;
+  margin: 0 0 10px;
+  padding: 0;
+  line-height: 1.47;
+  cursor: default;
+}
+
+html[data-theme='luxury'] body.admin-luxury .menu-title > div {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ref-primary);
+  text-transform: uppercase;
+  letter-spacing: normal;
+  line-height: 1.47;
+}
+
+html[data-theme='luxury'] body.admin-luxury .menu-body {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+/* --- Item --- */
+html[data-theme='luxury'] body.admin-luxury .admin-nav a.nav-item {
+  text-decoration: none;
+  color: inherit;
+}
+
+html[data-theme='luxury'] body.admin-luxury .admin-nav .nav-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex: 0 1 auto;
+  width: 100%;
+  gap: 0;
+  margin: 0;
+  padding: 8px 25px 8px 5px;
+  min-height: 38px;
+  border: 0;
+  border-radius: var(--ref-radius);
+  background: transparent;
+  color: var(--ref-nav-item);
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 22px;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+  transition: color 0.3s, background-color 0.3s;
+}
+
+html[data-theme='luxury'] body.admin-luxury .admin-nav .nav-item .menu-icon {
+  flex-grow: 0;
+  flex-shrink: 0;
+  width: 22px;
+  height: 22px;
+  margin-right: 8px;
+  font-size: 22px;
+  line-height: 22px;
+  color: var(--ref-nav-item);
+  text-align: center;
+}
+
+html[data-theme='luxury'] body.admin-luxury .admin-nav .nav-item > div {
+  flex: 0 1 auto;
+  opacity: 1;
+  font-size: 15px;
+  color: var(--ref-nav-item);
+  transition: opacity 0.3s ease-in-out;
+}
+
+html[data-theme='luxury'] body.admin-luxury .admin-nav .nav-item:hover {
+  background: var(--ref-hover-bg);
+  color: var(--ref-nav-item-hover);
+}
+
+html[data-theme='luxury'] body.admin-luxury .admin-nav .nav-item:hover .menu-icon,
+html[data-theme='luxury'] body.admin-luxury .admin-nav .nav-item:hover > div {
+  color: var(--ref-nav-item-hover);
+}
+
+/* Active: chữ đỏ, KHÔNG gradient (đúng như bản tham chiếu) */
+html[data-theme='luxury'] body.admin-luxury .admin-nav .nav-item.active {
+  background: transparent;
+  box-shadow: none;
+  color: var(--ref-primary);
+  font-weight: 500;
+}
+
+html[data-theme='luxury'] body.admin-luxury .admin-nav .nav-item.active .menu-icon,
+html[data-theme='luxury'] body.admin-luxury .admin-nav .nav-item.active > div {
+  color: var(--ref-primary);
+}
+
+/* ========================================
+   2. NAVBAR TÁCH RỜI 62px
+   ======================================== */
+
+html[data-theme='luxury'] body.admin-luxury .admin-header {
+  position: fixed;
+  top: var(--ref-navbar-gap);
+  left: calc(var(--ref-sidebar-w) + var(--ref-gutter));
+  right: var(--ref-gutter);
+  z-index: 1049;
+  width: auto;
+  height: var(--ref-navbar-h);
+  margin: 0;
+  padding: 0 15px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--ref-navbar-bg);
+  -webkit-backdrop-filter: saturate(2) blur(6px);
+  backdrop-filter: saturate(2) blur(6px);
+  border: 0;
+  border-radius: var(--ref-radius);
+  box-shadow: var(--ref-shadow);
+  transform: none;
+}
+
+html[data-theme='luxury'] body.admin-luxury .admin-header.scrolled {
+  box-shadow: var(--ref-shadow);
+}
+
+html[data-theme='luxury'] body.admin-luxury .admin-header-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+}
+
+html[data-theme='luxury'] body.admin-luxury .admin-header__left,
+html[data-theme='luxury'] body.admin-luxury .admin-header__right {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  min-width: 0;
+}
+
+html[data-theme='luxury'] body.admin-luxury .admin-header__left {
+  flex: 0 1 auto;
+  gap: 0;
+}
+
+html[data-theme='luxury'] body.admin-luxury .admin-header__right {
+  margin-left: auto;
+  flex: 0 0 auto;
+  gap: 0;
+}
+
+/* --- Reset `.nav-item` legacy (padding/margin/radius) cho vùng header --- */
+html[data-theme='luxury'] body.admin-luxury .admin-header .nav-item {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-left: 0;
+  border-radius: 0;
+  width: auto;
+  font-size: 14px;
+  color: var(--ref-text);
+  background: transparent;
+}
+
+html[data-theme='luxury'] body.admin-luxury .admin-header .nav-item > .nav-link {
+  margin: 0;
+  padding: 8.688px 8px;
+  border-radius: 0;
+  background: transparent;
+  color: var(--ref-text);
+  font-family: var(--ref-font);
+  font-size: 14px;
+  font-weight: 400;
+  letter-spacing: normal;
+  line-height: 1.47;
+  text-transform: none;
+  text-decoration: none;
+}
+
+html[data-theme='luxury'] body.admin-luxury .admin-header .nav-item > .nav-link:hover {
+  color: var(--ref-primary);
+}
+
+/* Nút mở menu (chỉ hiện khi sidebar thu gọn) */
+html[data-theme='luxury'] body.admin-luxury .layout-menu-toggle {
+  display: none;
+  align-items: center;
+}
+
+html[data-theme='luxury'] body.admin-luxury .admin-header .admin-header-menu-toggle {
+  padding: 8.688px 0;
+  margin: 0 16px 0 0;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  color: var(--ref-text);
+  font-family: var(--ref-font);
+  font-size: 22px;
+  font-weight: 400;
+  letter-spacing: normal;
+  line-height: 1;
+  text-transform: none;
+  box-shadow: none;
+  cursor: pointer;
+}
+
+/* --- Trung hòa màu icon trong header & dropdown (bản tham chiếu dùng xám trung tính) --- */
+html[data-theme='luxury'] body.admin-luxury .admin-header .nav-item i,
+html[data-theme='luxury'] body.admin-luxury .admin-header .nav-item i.ti,
+html[data-theme='luxury'] body.admin-luxury .admin-header__icon-btn i,
+html[data-theme='luxury'] body.admin-luxury .admin-header__icon-btn i.ti,
+html[data-theme='luxury'] body.admin-luxury .search-toggler .ti,
+html[data-theme='luxury'] body.admin-luxury .admin-header .avatar i,
+html[data-theme='luxury'] body.admin-luxury .admin-header__greeting-icon {
+  color: var(--ref-text);
+  opacity: 1;
+}
+
+html[data-theme='luxury'] body.admin-luxury .admin-header__dropdown .dropdown-item i,
+html[data-theme='luxury'] body.admin-luxury .admin-header__dropdown .dropdown-item i.ti {
+  color: var(--ref-text-strong);
+  opacity: 1;
+}
+
+/* Icon trong header: `.ti-sm` = 22px, `.ti-md` = 26px (khớp bản tham chiếu) */
+html[data-theme='luxury'] body.admin-luxury .admin-header .ti-sm {
+  font-size: 22px;
+  width: 22px;
+  height: 22px;
+  line-height: 22px;
+}
+
+html[data-theme='luxury'] body.admin-luxury .admin-header-menu-toggle:hover {
+  color: var(--ref-primary);
+}
+
+/* Lời chào */
+html[data-theme='luxury'] body.admin-luxury .admin-header__greeting {
+  display: flex;
+  align-items: stretch;
+  gap: 3.83px;
+  padding: 8.688px 0;
+  margin-right: 24px;
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--ref-text);
+  white-space: nowrap;
+  line-height: 1.47;
+}
+
+html[data-theme='luxury'] body.admin-luxury .admin-header__greeting-icon {
+  font-size: 22px;
+  line-height: 22px;
+  font-style: normal;
+}
+
+html[data-theme='luxury'] body.admin-luxury .admin-header__greeting-text {
+  display: block;
+  vertical-align: -2px;
+}
+
+/* --- Ô tìm kiếm (toggler + panel mở rộng) --- */
+html[data-theme='luxury'] body.admin-luxury .admin-header__search-wrap {
+  position: relative;
+  flex: 0 0 auto;
+  min-width: 0;
+  margin-left: 0;
+}
+
+html[data-theme='luxury'] body.admin-luxury .navbar-search-wrapper {
+  display: block;
+  width: auto;
+  position: static;
+  margin: 0;
+}
+
+html[data-theme='luxury'] body.admin-luxury .search-toggler {
+  display: inline-flex;
+  align-items: center;
+  gap: 0;
+  height: 43.375px;
+  padding: 8.688px 0;
+  border: 0;
+  background: transparent;
+  color: var(--ref-text);
+  font-family: var(--ref-font);
+  font-size: 14px;
+  font-weight: 400;
+  letter-spacing: normal;
+  text-transform: none;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+html[data-theme='luxury'] body.admin-luxury .search-toggler .ti-md {
+  font-size: 26px;
+  width: 26px;
+  height: 26px;
+  flex: 0 0 26px;
+  margin-right: 8px;
+}
+
+html[data-theme='luxury'] body.admin-luxury .admin-header__search-label {
+  color: var(--ref-text-faint);
+  font-family: var(--ref-font);
+  font-size: 14px;
+  font-weight: 400;
+  letter-spacing: normal;
+  text-transform: none;
+  white-space: nowrap;
+}
+
+html[data-theme='luxury'] body.admin-luxury .search-toggler:hover {
+  color: var(--ref-primary);
+}
+
+/* Panel tìm kiếm mở rộng phủ toàn bộ thanh navbar (giống bản tham chiếu).
+   Wrapper cha `.admin-header__search-wrap` chỉ rộng ~34px (nút toggle) nên
+   panel phải định vị theo `.admin-header` (position: fixed) để trải hết bề ngang,
+   nếu không ô input sẽ bị bóp còn 34px và không nhập được. */
+html[data-theme='luxury'] body.admin-luxury .admin-header__search-wrap {
+  position: static;
+}
+
+html[data-theme='luxury'] body.admin-luxury .search-input-wrapper {
+  display: none;
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 5;
+  padding: 0 15px;
+  background: var(--ref-navbar-bg);
+}
+
+/* Nút toggle nằm trên panel để bấm lần 2 vẫn thu gọn được */
+html[data-theme='luxury'] body.admin-luxury .admin-header__search-wrap .navbar-search-wrapper {
+  position: relative;
+  z-index: 6;
+}
+
+html[data-theme='luxury'] body.admin-luxury .search-input-wrapper.is-open {
+  display: block;
+}
+
+html[data-theme='luxury'] body.admin-luxury .search-input-wrapper .twitter-typeahead {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+html[data-theme='luxury'] body.admin-luxury .search-input-wrapper .twitter-typeahead input {
+  width: 100%;
+  height: 62px;
+  padding: 6.752px 52px 6.752px 16px;
+  border: 0;
+  border-radius: var(--ref-radius);
+  background: var(--ref-surface);
+  color: var(--ref-text-strong);
+  font-size: 15px;
+  font-family: inherit;
+  box-shadow: none;
+  outline: none;
+}
+
+html[data-theme='luxury'] body.admin-luxury .search-input-wrapper .twitter-typeahead input:focus {
+  box-shadow: 0 0 0 2px rgba(var(--ref-primary-rgb), 0.15);
+}
+
+html[data-theme='luxury'] body.admin-luxury .admin-header__search-close {
+  position: absolute;
+  top: 50%;
+  right: 12px;
+  transform: translateY(-50%);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font-size: 22px;
+  line-height: 1;
+  color: var(--ref-text-muted);
+  cursor: pointer;
+  z-index: 1;
+}
+
+html[data-theme='luxury'] body.admin-luxury .admin-header__search-close:hover {
+  color: var(--ref-primary);
+}
+
+/* --- Icon button / nav-link trong navbar --- */
+html[data-theme='luxury'] body.admin-luxury .admin-header__icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8.688px 8px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--ref-text);
+  font-family: var(--ref-font);
+  font-size: 22px;
+  font-weight: 400;
+  letter-spacing: normal;
+  line-height: 1;
+  text-transform: none;
+  text-decoration: none;
+  cursor: pointer;
+  position: relative;
+  transition: color 0.15s ease;
+}
+
+html[data-theme='luxury'] body.admin-luxury .admin-header__icon-btn:hover {
+  color: var(--ref-primary);
+}
+
+html[data-theme='luxury'] body.admin-luxury .admin-header__icon-btn .ti-md {
+  font-size: 26px;
+  width: 26px;
+  height: 26px;
+}
+
+html[data-theme='luxury'] body.admin-luxury .admin-header__icon-badge {
+  position: absolute;
+  top: 8px;
+  right: -11.46px;
+  padding: 3.2px 6.4px;
+  border-radius: 800px;
+  background: #f0544f;
+  color: #fff;
+  font-size: 12px;
+  line-height: 14px;
+  font-weight: 500;
+  transform: none;
+  pointer-events: none;
+}
+
+/* --- Badge phiên bản (khớp bản tham chiếu) --- */
+html[data-theme='luxury'] body.admin-luxury .admin-header__version {
+  display: inline-flex;
+  align-items: center;
+  gap: 0;
+  margin-right: 0;
+  padding: 8.688px 8px;
+  color: var(--ref-text);
+  font-family: var(--ref-font);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: normal;
+  text-transform: none;
+  white-space: nowrap;
+}
+
+html[data-theme='luxury'] body.admin-luxury .admin-header__version-icon {
+  width: 30px;
+  height: 30px;
+  flex: 0 0 30px;
+  margin-right: 3.83px;
+  stroke: currentColor;
+  color: var(--ref-text);
+}
+
+/* --- Dropdown đổi theme --- */
+html[data-theme='luxury'] body.admin-luxury .admin-header__theme {
+  position: relative;
+  display: block;
+}
+
+html[data-theme='luxury'] body.admin-luxury .admin-header__dropdown.admin-header__dropdown--theme {
+  min-width: 160px;
+}
+
+html[data-theme='luxury'] body.admin-luxury .admin-header__theme-item.active {
+  background: var(--ref-subtle-bg);
+  color: var(--ref-primary);
+  font-weight: 500;
+}
+
+/* --- Avatar --- */
+html[data-theme='luxury'] body.admin-luxury .avatar {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 0;
+  background: transparent;
+  color: var(--ref-text);
+  font-size: 14px;
+  line-height: 1;
+}
+
+/* Chấm trạng thái online (đỏ) giống `.avatar-online` của bản tham chiếu */
+html[data-theme='luxury'] body.admin-luxury .avatar.avatar-online::after {
+  content: '';
+  position: absolute;
+  right: 3px;
+  bottom: 0;
+  display: block;
+  width: 8px;
+  height: 8px;
+  border-radius: 100%;
+  background: transparent;
+  border: 0;
+}
+
+html[data-theme='luxury'] body.admin-luxury .avatar .ti-md {
+  font-size: 26px;
+  width: 26px;
+  height: 26px;
+}
+
+html[data-theme='luxury'] body.admin-luxury .avatar .ti-sm {
+  font-size: 22px;
+  width: 22px;
+  height: 22px;
+}
+
+html[data-theme='luxury'] body.admin-luxury .avatar-online::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--ref-success);
+  border: 2px solid var(--ref-surface);
+}
+
+/* --- Dropdown user --- */
+html[data-theme='luxury'] body.admin-luxury .admin-header__user,
+html[data-theme='luxury'] body.admin-luxury .admin-header__notif,
+html[data-theme='luxury'] body.admin-luxury .admin-header__shortcuts {
+  position: relative;
+  display: block;
+}
+
+html[data-theme='luxury'] body.admin-luxury .admin-header__user-toggle {
+  display: inline-flex;
+  align-items: center;
+  padding: 8.688px 0;
+  border: 0;
+  background: transparent;
+  color: var(--ref-text);
+  cursor: pointer;
+}
+
+html[data-theme='luxury'] body.admin-luxury .admin-header__user-toggle::after,
+html[data-theme='luxury'] body.admin-luxury .admin-header__icon-btn::after {
+  display: none;
+}
+
+html[data-theme='luxury'] body.admin-luxury .admin-header__dropdown {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  z-index: 1060;
+  min-width: 224px;
+  padding: 8px 0;
+  list-style: none;
+  margin: 0;
+  border: 0;
+  border-radius: var(--ref-radius);
+  background: var(--ref-surface);
+  box-shadow: var(--ref-shadow-menu);
+  font-size: 15px;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-6px);
+  transition: opacity 0.16s ease, transform 0.16s ease, visibility 0.16s;
+}
+
+html[data-theme='luxury'] body.admin-luxury .admin-header__dropdown.show {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+/* Bản tham chiếu: menu tài khoản nằm thấp hơn 4px (biến `--bs-dropdown-spacer` của Bootstrap) */
+html[data-theme='luxury'] body.admin-luxury .admin-header__user > .admin-header__dropdown {
+  top: calc(100% + 4px);
+}
+
+html[data-theme='luxury'] body.admin-luxury .admin-header__dropdown .dropdown-item {
+  display: block;
+  align-items: center;
+  width: calc(100% - 16px);
+  padding: 6.72px 16px;
+  margin: 4px 8px;
+  border: 0;
+  border-radius: var(--ref-radius);
+  background: transparent;
+  color: var(--ref-text-strong);
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.375;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+html[data-theme='luxury'] body.admin-luxury .admin-header__dropdown .dropdown-item > span {
+  display: inline;
+  vertical-align: middle;
+  line-height: 1.375;
+}
+
+html[data-theme='luxury'] body.admin-luxury .admin-header__dropdown .dropdown-item i {
+  display: inline-block;
+  vertical-align: middle;
+  line-height: 1;
+}
+
+html[data-theme='luxury'] body.admin-luxury .admin-header__dropdown .dropdown-item:hover {
+  background: var(--ref-subtle-bg);
+  color: var(--ref-text-strong);
+}
+
+html[data-theme='luxury'] body.admin-luxury .admin-header__right .admin-header__notif {
+  margin-right: 4px;
+}
+
+html[data-theme='luxury'] body.admin-luxury .admin-header__dropdown .dropdown-item .ti {
+  font-size: 22px;
+  margin-right: 8px;
+}
+
+/* Theme dropdown: icon 20px, margin-right 8px (bản tham chiếu) */
+html[data-theme='luxury'] body.admin-luxury .admin-header__dropdown--theme .dropdown-item .ti {
+  font-size: 20px;
+  width: 20px;
+  height: 20px;
+  margin-right: 8px;
+}
+
+/* User dropdown: icon ti-sm = 22px */
+html[data-theme='luxury'] body.admin-luxury .admin-header__dropdown .dropdown-item .ti.ti-sm {
+  font-size: 22px;
+  width: 22px;
+  height: 22px;
+}
+
+html[data-theme='luxury'] body.admin-luxury .admin-header__dropdown-user {
+  gap: 0;
+}
+
+/* Avatar trong user dropdown: bản tham chiếu dùng khung co theo icon (22px) */
+html[data-theme='luxury'] body.admin-luxury .admin-header__dropdown .dropdown-item.admin-header__dropdown-user {
+  display: flex;
+  align-items: center;
+}
+
+/* Avatar trong user dropdown: bản tham chiếu dùng khung co theo icon (22px) */
+html[data-theme='luxury'] body.admin-luxury .admin-header__dropdown .avatar {
+  width: auto;
+  height: auto;
+  display: block;
+  font-size: 15px;
+  line-height: 20.625px;
+}
+
+html[data-theme='luxury'] body.admin-luxury .admin-header__dropdown .avatar .ti {
+  margin-right: 0;
+}
+
+html[data-theme='luxury'] body.admin-luxury .admin-header__dropdown-avatar {
+  flex: 0 0 auto;
+  margin-right: 8px;
+}
+
+html[data-theme='luxury'] body.admin-luxury .admin-header__dropdown-user-text {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+html[data-theme='luxury'] body.admin-luxury .admin-header__dropdown-item--danger {
+  color: var(--ref-primary);
+}
+
+html[data-theme='luxury'] body.admin-luxury .admin-header__dropdown-item--danger:hover {
+  background: var(--ref-primary-subtle);
+  color: var(--ref-primary);
+}
+
+html[data-theme='luxury'] body.admin-luxury .admin-header__dropdown .dropdown-divider {
+  height: 0;
+  margin: 8px 0;
+  padding: 0;
+  border-top: 1px solid var(--ref-border);
+  opacity: 1;
+}
+
+/* --- Dropdown thông báo --- */
+html[data-theme='luxury'] body.admin-luxury .admin-header__dropdown--notif {
+  min-width: 352px;
+  padding: 0;
+}
+
+html[data-theme='luxury'] body.admin-luxury .admin-header__dropdown--notif .dropdown-header {
+  padding: 16px;
+}
+
+html[data-theme='luxury'] body.admin-luxury .admin-header__dropdown .dropdown-header {
+  padding: 16px;
+  font-size: 12px;
+  color: var(--ref-text-faint);
+}
+
+html[data-theme='luxury'] body.admin-luxury .admin-header__dropdown .dropdown-header.d-flex {
+  padding: 16px;
+}
+
+html[data-theme='luxury'] body.admin-luxury .admin-header__dropdown--notif .dropdown-header h5,
+html[data-theme='luxury'] body.admin-luxury .admin-header__dropdown--shortcuts .dropdown-header h5,
+html[data-theme='luxury'] body.admin-luxury .admin-header__dropdown .dropdown-header h5 {
+  font-size: 18px;
+  font-weight: 500;
+  color: var(--ref-text);
+}
+
+html[data-theme='luxury'] body.admin-luxury .admin-header__dropdown-meta {
+  font-size: 12px;
+  color: var(--ref-text-faint);
+}
+
+html[data-theme='luxury'] body.admin-luxury .admin-header__notif-list {
+  max-height: 320px;
+  overflow-y: auto;
+  padding: 4px 0;
+}
+
+html[data-theme='luxury'] body.admin-luxury .admin-header__notif-empty {
+  margin: 0;
+  padding: 16px;
+  font-size: 14px;
+  color: var(--ref-text-muted);
+  text-align: center;
+}
+
+html[data-theme='luxury'] body.admin-luxury .admin-header__notif-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 16px;
+  color: var(--ref-text-strong);
+  text-decoration: none;
+  transition: background 0.15s ease;
+}
+
+html[data-theme='luxury'] body.admin-luxury .admin-header__notif-item:hover {
+  background: var(--ref-subtle-bg);
+  color: var(--ref-text-strong);
+}
+
+html[data-theme='luxury'] body.admin-luxury .admin-header__notif-icon {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--ref-subtle-bg);
+  color: var(--ref-primary);
+  font-size: 20px;
+}
+
+html[data-theme='luxury'] body.admin-luxury .admin-header__notif-copy {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: block;
+}
+
+html[data-theme='luxury'] body.admin-luxury .admin-header__notif-title {
+  display: block;
+  font-size: 14px;
+  font-weight: 500;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+html[data-theme='luxury'] body.admin-luxury .admin-header__notif-sub {
+  display: block;
+  font-size: 12px;
+  color: var(--ref-text-muted);
+}
+
+/* --- Dropdown liên kết nhanh --- */
+html[data-theme='luxury'] body.admin-luxury .admin-header__dropdown--shortcuts {
+  min-width: 352px;
+  padding: 0;
+}
+
+html[data-theme='luxury'] body.admin-luxury .admin-header__dropdown--shortcuts .dropdown-header {
+  padding: 16px;
+}
+
+html[data-theme='luxury'] body.admin-luxury .admin-header__shortcuts-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0;
+  padding: 4px 0;
+}
+
+html[data-theme='luxury'] body.admin-luxury .admin-header__shortcut {
+  display: block;
+  width: 100%;
+  padding: 14px;
+  border: 0;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+html[data-theme='luxury'] body.admin-luxury .admin-header__shortcut:hover {
+  background: var(--ref-subtle-bg);
+}
+
+html[data-theme='luxury'] body.admin-luxury .admin-header__shortcut-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  margin-bottom: 8px;
+  border-radius: 50%;
+  background: rgba(75, 70, 92, 0.08);
+  color: var(--ref-text);
+  font-size: 22px;
+}
+
+html[data-theme='luxury'] body.admin-luxury .admin-header__shortcut-text {
+  display: block;
+}
+
+html[data-theme='luxury'] body.admin-luxury .admin-header__shortcut-title {
+  display: block;
+  font-family: var(--ref-font);
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--ref-text);
+}
+
+html[data-theme='luxury'] body.admin-luxury .admin-header__shortcut-desc {
+  display: block;
+  font-family: var(--ref-font);
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--ref-text-faint);
+}
+
+/* Nút cũ (giữ tương thích) */
+html[data-theme='luxury'] body.admin-luxury .btn-preview {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  height: 38px;
+  padding: 0 0.85rem;
+  border: 1px solid var(--ref-border);
+  border-radius: var(--ref-radius);
+  background: var(--ref-surface);
+  color: var(--ref-text-strong);
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+html[data-theme='luxury'] body.admin-luxury .btn-preview:hover {
+  background: var(--ref-subtle-bg);
+  border-color: var(--ref-primary);
+  color: var(--ref-primary);
+}
+
+html[data-theme='luxury'] body.admin-luxury .btn-logout {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  height: 38px;
+  padding: 0 0.85rem;
+  border: 1px solid transparent;
+  border-radius: var(--ref-radius);
+  background: var(--ref-primary);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+html[data-theme='luxury'] body.admin-luxury .btn-logout:hover {
+  background: var(--ref-primary-hover);
+}
+
+/* ========================================
+   3. CONTENT AREA
+   ======================================== */
+
+html[data-theme='luxury'] body.admin-luxury .admin-main {
+  max-width: none;
+  margin: 0;
+  padding: var(--ref-content-top) 24px 24px
+    calc(var(--ref-sidebar-w) + var(--ref-gutter));
+  min-height: 100vh;
+}
+
+html[data-theme='luxury'] body.admin-luxury .admin-container {
+  display: block;
+  grid-template-columns: none;
+  gap: 0;
+  max-width: none;
+  margin: 0;
+}
+
+html[data-theme='luxury'] body.admin-luxury .admin-content {
+  background: transparent;
+  box-shadow: none;
+  padding: 0;
+  border-radius: 0;
+  min-width: 0;
+  width: 100%;
+}
+
+/* ========================================
+   4. CARD CHO TỪNG SECTION
+   ======================================== */
+
+/* Placeholder khi người dùng thu gọn section (click lần 2 vào cùng mục) */
+html[data-theme='luxury'] body.admin-luxury .admin-overview-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  text-align: center;
+  padding: 48px 24px;
+  margin-bottom: 16px;
+  background: var(--ref-surface);
+  border-radius: var(--ref-radius);
+  box-shadow: var(--ref-shadow);
+}
+
+html[data-theme='luxury'] body.admin-luxury .admin-overview-placeholder__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--ref-primary-subtle);
+  color: var(--ref-primary);
+  font-size: 24px;
+}
+
+html[data-theme='luxury'] body.admin-luxury .admin-overview-placeholder h3 {
+  font-family: var(--ref-font);
+  font-size: 18px;
+  font-weight: 500;
+  color: var(--ref-text-strong);
+  margin: 4px 0 0;
+}
+
+html[data-theme='luxury'] body.admin-luxury .admin-overview-placeholder p {
+  font-family: var(--ref-font);
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--ref-text-muted);
+  margin: 0;
+  max-width: 46ch;
+}
+
+html[data-theme='luxury'] body.admin-luxury .admin-content .editor-section {
+  background: var(--ref-surface);
+  border: 0;
+  border-radius: var(--ref-radius);
+  box-shadow: var(--ref-shadow);
+  margin-bottom: 16px;
+  padding: 0;
+  overflow: visible;
+}
+
+html[data-theme='luxury'] body.admin-luxury .admin-content .editor-section > .section-header:not(.section-header-static) {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px 20px;
+  margin: 0;
+  border-bottom: 1px solid var(--ref-border);
+  border-radius: var(--ref-radius) var(--ref-radius) 0 0;
+  background: var(--ref-surface);
+  position: sticky;
+  top: calc(var(--ref-navbar-gap) + var(--ref-navbar-h) + 8px);
+  z-index: 25;
+  box-shadow: none;
+  transform: none;
+}
+
+html[data-theme='luxury'] body.admin-luxury .admin-content .editor-section > .section-header:not(.section-header-static).is-stuck {
+  padding: 12px 20px;
+  top: calc(var(--ref-navbar-gap) + var(--ref-navbar-h) + 8px);
+  margin-top: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+html[data-theme='luxury'] body.admin-luxury .admin-content .editor-section > .section-header:not(.section-header-static) h2,
+html[data-theme='luxury'] body.admin-luxury .admin-content .editor-section > .section-header h2 {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  flex: 1 1 auto;
+  min-width: 0;
+  margin: 0;
+  font-family: var(--ref-font);
+  font-size: 18px;
+  font-weight: 500;
+  letter-spacing: normal;
+  line-height: 24.66px;
+  color: var(--ref-text-strong);
+}
+
+html[data-theme='luxury'] body.admin-luxury .admin-content .editor-section > .section-header h2 i {
+  color: var(--ref-primary);
+  font-size: 18px;
+  width: auto;
+  height: auto;
+  border-radius: 0;
+  background: transparent;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 0.5rem;
+}
+
+html[data-theme='luxury'] body.admin-luxury .admin-content .editor-section > .section-header.section-header-static {
+  padding: 12px 20px;
+  margin-bottom: 0;
+  border-bottom: 1px solid var(--ref-border);
+  background: var(--ref-surface);
+  position: relative;
+  z-index: 1;
+}
+
+html[data-theme='luxury'] body.admin-luxury .editor-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 20px;
+}
+
+/* Nút lưu trong header section */
+html[data-theme='luxury'] body.admin-luxury .admin-content .editor-section > .section-header .btn-save,
+html[data-theme='luxury'] body.admin-luxury .admin-content .editor-section > .section-header:not(.section-header-static) .btn-save {
+  display: inline-flex;
+  align-items: center;
+  align-self: center;
+  justify-content: center;
+  gap: 0.4rem;
+  width: auto;
+  min-width: auto;
+  flex-shrink: 0;
+  height: 38.8px;
+  padding: 9.6px 20px;
+  border: 1px solid var(--ref-primary);
+  border-radius: var(--ref-radius);
+  background: var(--ref-primary);
+  color: #fff;
+  font-size: 15px;
+  font-weight: 500;
+  box-shadow: var(--ref-shadow-btn);
+  white-space: nowrap;
+}
+
+html[data-theme='luxury'] body.admin-luxury .admin-content .editor-section > .section-header .btn-save:hover {
+  background: var(--ref-primary-hover);
+  border-color: var(--ref-primary-hover);
+  box-shadow: var(--ref-shadow-btn);
+  transform: none;
+}
+
+/* ========================================
+   5. FORM CONTROLS
+   ======================================== */
+
+html[data-theme='luxury'] body.admin-luxury .form-group label,
+html[data-theme='luxury'] body.admin-luxury .editor-form label {
+  display: block;
+  margin: 0 0 8px;
+  font-size: 14px;
+  font-weight: 400;
+  letter-spacing: normal;
+  text-transform: none;
+  line-height: 1.47;
+  color: var(--ref-text);
+}
+
+html[data-theme='luxury'] body.admin-luxury .form-group input,
+html[data-theme='luxury'] body.admin-luxury .form-group textarea,
+html[data-theme='luxury'] body.admin-luxury .form-group select,
+html[data-theme='luxury'] body.admin-luxury .editor-form input,
+html[data-theme='luxury'] body.admin-luxury .editor-form textarea,
+html[data-theme='luxury'] body.admin-luxury .editor-form select {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  min-height: 37px;
+  padding: 6.752px 14px;
+  border: 1px solid var(--ref-border);
+  border-radius: var(--ref-radius);
+  background: var(--ref-surface);
+  color: var(--ref-text);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.5;
+  box-shadow: none;
+  transition: border-color 0.2s;
+}
+
+html[data-theme='luxury'] body.admin-luxury .form-group input:hover:not(:disabled):not([readonly]),
+html[data-theme='luxury'] body.admin-luxury .editor-form input:hover:not(:disabled):not([readonly]) {
+  border-color: #c9c8ce;
+}
+
+html[data-theme='luxury'] body.admin-luxury .form-group input:focus,
+html[data-theme='luxury'] body.admin-luxury .form-group textarea:focus,
+html[data-theme='luxury'] body.admin-luxury .form-group select:focus,
+html[data-theme='luxury'] body.admin-luxury .editor-form input:focus,
+html[data-theme='luxury'] body.admin-luxury .editor-form textarea:focus,
+html[data-theme='luxury'] body.admin-luxury .editor-form select:focus {
+  outline: 0;
+  border-color: var(--ref-primary-hover-border);
+  box-shadow: 0 0.125rem 0.25rem rgba(165, 163, 174, 0.3);
+}
+
+html[data-theme='luxury'] body.admin-luxury .form-group input::placeholder,
+html[data-theme='luxury'] body.admin-luxury .editor-form input::placeholder {
+  color: #b7b5be;
+  opacity: 1;
+}
+
+html[data-theme='luxury'] body.admin-luxury .form-group input:disabled,
+html[data-theme='luxury'] body.admin-luxury .editor-form input:disabled {
+  background-color: rgba(75, 70, 92, 0.08);
+  opacity: 1;
+}
+
+html[data-theme='luxury'] body.admin-luxury input.media-url-readonly {
+  background: var(--ref-subtle-bg);
+  color: var(--ref-text-muted);
+}
+
+/* Checkbox */
+html[data-theme='luxury'] body.admin-luxury input[type='checkbox'],
+html[data-theme='luxury'] body.admin-luxury input[type='radio'] {
+  flex-shrink: 0;
+  width: 1.2em;
+  height: 1.2em;
+  margin-top: 0.135em;
+  vertical-align: top;
+  appearance: none;
+  background-color: #fff;
+  border: 1px solid var(--ref-border);
+  border-radius: 0.25em;
+  cursor: pointer;
+}
+
+html[data-theme='luxury'] body.admin-luxury input[type='radio'] {
+  border-radius: 50%;
+}
+
+html[data-theme='luxury'] body.admin-luxury input[type='checkbox']:focus,
+html[data-theme='luxury'] body.admin-luxury input[type='radio']:focus {
+  outline: 0;
+  border-color: var(--ref-primary);
+  box-shadow: 0 0.125rem 0.25rem rgba(165, 163, 174, 0.3);
+}
+
+html[data-theme='luxury'] body.admin-luxury input[type='checkbox']:checked {
+  background-color: var(--ref-primary);
+  border-color: var(--ref-primary);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='11' height='13' viewBox='0 0 15 14' fill='none'%3E%3Cpath d='M3.41667 7L6.33333 9.91667L12.1667 4.08333' stroke='%23fff' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: 100%;
+}
+
+/* ========================================
+   6. BUTTONS
+   ======================================== */
+
+html[data-theme='luxury'] body.admin-luxury .btn-save,
+html[data-theme='luxury'] body.admin-luxury .btn-vip-save {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  min-width: auto;
+  height: 38.8px;
+  padding: 9.6px 20px;
+  border: 1px solid var(--ref-primary);
+  border-radius: var(--ref-radius);
+  background: var(--ref-primary);
+  color: #fff;
+  font-size: 15px;
+  font-weight: 500;
+  box-shadow: var(--ref-shadow-btn);
+  white-space: nowrap;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+html[data-theme='luxury'] body.admin-luxury .btn-save:hover,
+html[data-theme='luxury'] body.admin-luxury .btn-vip-save:hover {
+  background: var(--ref-primary-hover);
+  border-color: var(--ref-primary-hover);
+  box-shadow: var(--ref-shadow-btn);
+  transform: none;
+}
+
+/* Nút phụ / "Thêm mới" — màu xanh #31c96e giống .btn-secondary của bản tham chiếu */
+html[data-theme='luxury'] body.admin-luxury .btn-add,
+html[data-theme='luxury'] body.admin-luxury .btn-cloudinary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  min-height: 38.8px;
+  padding: 9.6px 20px;
+  border: 1px solid #31c96e;
+  border-radius: var(--ref-radius);
+  background: #31c96e;
+  color: #fff;
+  font-size: 15px;
+  font-weight: 500;
+  box-shadow: var(--ref-shadow-btn);
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+html[data-theme='luxury'] body.admin-luxury .btn-add:hover,
+html[data-theme='luxury'] body.admin-luxury .btn-cloudinary:hover {
+  background: #26a856;
+  border-color: #26a856;
+  color: #fff;
+}
+
+html[data-theme='luxury'] body.admin-luxury .btn-delete {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.4rem 0.75rem;
+  border: 1px solid rgba(var(--ref-primary-rgb), 0.35);
+  border-radius: var(--ref-radius);
+  background: var(--ref-primary-subtle);
+  color: var(--ref-primary);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+html[data-theme='luxury'] body.admin-luxury .btn-delete:hover {
+  background: var(--ref-primary);
+  color: #fff;
+}
+
+/* ========================================
+   7. TIÊU ĐỀ NHỎ, TABS, BẢNG
+   ======================================== */
+
+html[data-theme='luxury'] body.admin-luxury .sub-section-title {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 1.25rem 0 0.75rem;
+  padding: 0 0 0.5rem;
+  font-family: var(--ref-font);
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: normal;
+  color: var(--ref-text-strong);
+  border-bottom: 1px solid var(--ref-border-soft);
+}
+
+html[data-theme='luxury'] body.admin-luxury .sub-section-title::before {
+  content: '';
+  width: 3px;
+  height: 1.05em;
+  border-radius: 999px;
+  background: var(--ref-primary);
+  flex-shrink: 0;
+}
+
+html[data-theme='luxury'] body.admin-luxury .sub-section-title::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: transparent;
+  margin-left: 0.25rem;
+}
+
+html[data-theme='luxury'] body.admin-luxury .admin-locale-tabs {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 0;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--ref-border);
+  border-radius: 0;
+}
+
+html[data-theme='luxury'] body.admin-luxury .admin-locale-tab {
+  border: 0;
+  background: var(--ref-surface);
+  color: var(--ref-primary-hover);
+  font-size: 14px;
+  font-weight: 500;
+  padding: 8.688px 20px;
+  margin-bottom: -1px;
+  border-radius: 6px 6px 0 0;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+html[data-theme='luxury'] body.admin-luxury .admin-locale-tab:hover {
+  color: var(--ref-primary-hover);
+  background: var(--ref-subtle-bg);
+}
+
+html[data-theme='luxury'] body.admin-luxury .admin-locale-tab.active {
+  background: var(--ref-surface);
+  color: var(--ref-primary-hover);
+  font-weight: 500;
+  box-shadow: none;
+}
+
+html[data-theme='luxury'] body.admin-luxury .section-locale-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin-bottom: 1rem;
+  padding: 0.6rem 0.85rem;
+  background: var(--ref-subtle-bg);
+  border: 1px solid var(--ref-border-soft);
+  border-radius: var(--ref-radius);
+  box-shadow: none;
+  position: static;
+  top: auto;
+  z-index: 10;
+}
+
+html[data-theme='luxury'] body.admin-luxury .section-locale-bar--stuck {
+  box-shadow: none;
+}
+
+html[data-theme='luxury'] body.admin-luxury .admin-item-tab {
+  padding: 8.688px 20px;
+  margin-bottom: -1px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  border-radius: 6px 6px 0 0;
+  background: var(--ref-surface);
+  color: var(--ref-primary-hover);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+html[data-theme='luxury'] body.admin-luxury .admin-item-tab:hover {
+  color: var(--ref-primary-hover);
+  background: var(--ref-subtle-bg);
+}
+
+html[data-theme='luxury'] body.admin-luxury .admin-item-tab.active {
+  background: var(--ref-surface);
+  border-color: var(--ref-primary);
+  color: var(--ref-primary-hover);
+  font-weight: 500;
+}
+
+html[data-theme='luxury'] body.admin-luxury .admin-list-tabs {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 0;
+  margin-bottom: 0.85rem;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--ref-border);
+  border-radius: 0;
+}
+
+html[data-theme='luxury'] body.admin-luxury .admin-list-tab {
+  padding: 8.688px 20px;
+  margin-bottom: -1px;
+  border: 0;
+  border-radius: 6px 6px 0 0;
+  background: var(--ref-surface);
+  color: var(--ref-primary-hover);
+  font-weight: 500;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+html[data-theme='luxury'] body.admin-luxury .admin-list-tab.active {
+  background: var(--ref-surface);
+  color: var(--ref-primary-hover);
+  font-weight: 500;
+  box-shadow: none;
+}
+
+html[data-theme='luxury'] body.admin-luxury .admin-list-tab:not(.active):hover {
+  background: var(--ref-subtle-bg);
+  color: var(--ref-primary-hover);
+}
+
+html[data-theme='luxury'] body.admin-luxury table {
+  border-collapse: collapse;
+}
+
+html[data-theme='luxury'] body.admin-luxury table thead th {
+  background: transparent;
+  color: var(--ref-text-strong);
+  font-weight: 500;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  padding: 12px;
+  border-bottom: 1px solid var(--ref-border);
+}
+
+html[data-theme='luxury'] body.admin-luxury table tbody td {
+  border-bottom: 1px solid var(--ref-border);
+  color: var(--ref-text);
+  font-size: 14px;
+  padding: 12px;
+  vertical-align: middle;
+}
+
+html[data-theme='luxury'] body.admin-luxury table tbody tr:hover {
+  background: rgba(75, 70, 92, 0.04);
+}
+
+/* --- Phân trang (khớp .pagination của bản tham chiếu) --- */
+html[data-theme='luxury'] body.admin-luxury #blog-posts-pagination {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  margin-top: 20px;
+  padding: 0;
+  border-top: 0;
+}
+
+html[data-theme='luxury'] body.admin-luxury #blog-posts-pagination .blog-posts-pagination-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+}
+
+html[data-theme='luxury'] body.admin-luxury #blog-posts-pagination .admin-pagination-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 38px;
+  height: 38px;
+  padding: 11.92px 5.6px;
+  border: 1px solid rgba(75, 70, 92, 0.08);
+  border-radius: var(--ref-radius);
+  background: rgba(75, 70, 92, 0.08);
+  color: var(--ref-text-faint);
+  font-size: 15px;
+  font-weight: 400;
+  box-shadow: none;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+html[data-theme='luxury'] body.admin-luxury #blog-posts-pagination .admin-pagination-btn:hover:not(:disabled) {
+  background: rgba(75, 70, 92, 0.16);
+  color: var(--ref-text-strong);
+}
+
+html[data-theme='luxury'] body.admin-luxury #blog-posts-pagination .admin-pagination-btn.active {
+  background: var(--ref-primary);
+  border-color: var(--ref-primary);
+  color: #fff;
+  font-weight: 500;
+  box-shadow: none;
+}
+
+html[data-theme='luxury'] body.admin-luxury #blog-posts-pagination .admin-pagination-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+html[data-theme='luxury'] body.admin-luxury #blog-posts-pagination .admin-pagination-dots {
+  color: var(--ref-text-faint);
+  font-size: 15px;
+}
+
+html[data-theme='luxury'] body.admin-luxury .editable-item {
+  background: var(--ref-surface);
+  border: 1px solid var(--ref-border-soft);
+  border-radius: var(--ref-radius);
+  box-shadow: none;
+  padding: 1rem;
+}
+
+html[data-theme='luxury'] body.admin-luxury .editable-item:hover {
+  border-color: var(--ref-border);
+  box-shadow: none;
+}
+
+html[data-theme='luxury'] body.admin-luxury .admin-panel {
+  background: var(--ref-surface);
+  border: 0;
+  border-radius: var(--ref-radius);
+  box-shadow: var(--ref-shadow);
+  padding: 20px;
+}
+
+html[data-theme='luxury'] body.admin-luxury .admin-panel__title {
+  font-family: var(--ref-font);
+  font-size: 18px;
+  font-weight: 500;
+  color: var(--ref-text-strong);
+  margin-bottom: 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--ref-border);
+  display: block;
+}
+
+html[data-theme='luxury'] body.admin-luxury .admin-panel__title::before {
+  content: none;
+}
+
+/* Blog manager — bỏ style legacy (viền vàng / bo góc lớn) */
+html[data-theme='luxury'] body.admin-luxury .admin-blog-layout {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  padding: 0;
+}
+
+html[data-theme='luxury'] body.admin-luxury .admin-stats-panel {
+  background: var(--ref-surface);
+  border: 1px solid var(--ref-border-soft);
+  border-radius: var(--ref-radius);
+  box-shadow: var(--ref-shadow);
+  overflow: hidden;
+}
+
+html[data-theme='luxury'] body.admin-luxury .admin-stats-panel__block {
+  padding: 16px 20px;
+}
+
+html[data-theme='luxury'] body.admin-luxury .admin-stats-panel__block--labels {
+  background: var(--ref-subtle-bg);
+}
+
+html[data-theme='luxury'] body.admin-luxury .admin-stats-panel__heading {
+  font-family: var(--ref-font);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ref-text-strong);
+  margin-bottom: 4px;
+}
+
+html[data-theme='luxury'] body.admin-luxury .admin-stats-panel__badge {
+  background: var(--ref-primary-subtle);
+  border: 1px solid var(--ref-primary-subtle);
+  color: var(--ref-primary);
+  font-size: 11px;
+  font-weight: 700;
+  border-radius: 999px;
+  padding: 3px 9px;
+}
+
+html[data-theme='luxury'] body.admin-luxury .admin-stats-panel__badge--locale {
+  background: var(--ref-hover-bg);
+  border-color: var(--ref-border-soft);
+  color: var(--ref-text-strong);
+}
+
+html[data-theme='luxury'] body.admin-luxury .admin-stats-panel__hint {
+  color: var(--ref-text);
+  font-size: 12px;
+  font-weight: 400;
+}
+
+html[data-theme='luxury'] body.admin-luxury .admin-image-field--seo-og-image .admin-image-field__controls .btn-cloudinary,
+html[data-theme='luxury'] body.admin-luxury .admin-image-field--portfolio-image .admin-image-field__controls .btn-cloudinary,
+html[data-theme='luxury'] body.admin-luxury .admin-image-field--testimonial-avatar .admin-image-field__controls .btn-cloudinary {
+  width: 100%;
+  justify-content: center;
+  min-height: 38.8px;
+  padding: 9.6px 20px;
+  border: 1px solid #31c96e;
+  border-radius: var(--ref-radius);
+  background: #31c96e;
+  color: #fff;
+  font-family: var(--ref-font);
+  font-size: 15px;
+  font-weight: 500;
+  box-shadow: var(--ref-shadow-btn);
+  cursor: pointer;
+}
+
+html[data-theme='luxury'] body.admin-luxury .admin-image-field--seo-og-image .admin-image-field__controls .btn-cloudinary:hover,
+html[data-theme='luxury'] body.admin-luxury .admin-image-field--portfolio-image .admin-image-field__controls .btn-cloudinary:hover,
+html[data-theme='luxury'] body.admin-luxury .admin-image-field--testimonial-avatar .admin-image-field__controls .btn-cloudinary:hover {
+  background: #26a856;
+  border-color: #26a856;
+  color: #fff;
+}
+
+html[data-theme='luxury'] body.admin-luxury .btn-reset {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 38px;
+  padding: 9.6px 20px;
+  border: 1px solid var(--ref-border);
+  border-radius: var(--ref-radius);
+  background: var(--ref-surface);
+  color: var(--ref-text);
+  font-family: var(--ref-font);
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+  box-shadow: var(--ref-shadow-btn);
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+html[data-theme='luxury'] body.admin-luxury .btn-reset:hover {
+  background: var(--ref-subtle-bg);
+  border-color: var(--ref-primary);
+  color: var(--ref-primary);
+}
+
+/* --- Gỡ style legacy (vàng/gradient) ở Onpage analysis, VIP widget, Site-lock ---
+   Giữ `padding: 20px` vì `.editor-form` đóng vai trò `.card-body` của bản tham chiếu.
+
+   Bản tham chiếu dùng Bootstrap grid:
+     .row                       → gutter ngang 24px (mỗi .col có padding 0 12px)
+     .form-group.col-md-4.col-sm-6 → 3 cột ở ≥992px, 2 cột ở ≥576px, 1 cột <576px
+   Ta mô phỏng bằng CSS Grid: card-body 1132px - padding 2*20px = 1092px,
+   3 cột + 2 gutter 24px → mỗi cột 348px (khớp đúng `.form-control` của reference). */
+html[data-theme='luxury'] body.admin-luxury .editor-form {
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  padding: 20px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0 24px;
+  align-content: start;
+}
+
+html[data-theme='luxury'] body.admin-luxury .editor-form.onpage-editor,
+html[data-theme='luxury'] body.admin-luxury .editor-form.company-config-form {
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  padding: 20px;
+}
+
+/* Mọi phần tử không phải .form-group đều chiếm trọn chiều rộng (giống .row > .col-12) */
+html[data-theme='luxury'] body.admin-luxury .editor-form > * {
+  grid-column: 1 / -1;
+  min-width: 0;
+}
+
+/* Các field ngắn nằm cạnh nhau theo lưới 3 cột */
+html[data-theme='luxury'] body.admin-luxury .editor-form > .form-group {
+  grid-column: auto;
+}
+
+/* Field nội dung dài (textarea, upload, preview) luôn chiếm trọn 1 hàng */
+html[data-theme='luxury'] body.admin-luxury .editor-form > .form-group:has(textarea),
+html[data-theme='luxury'] body.admin-luxury .editor-form > .form-group:has(button),
+html[data-theme='luxury'] body.admin-luxury .editor-form > .form-group:has(.brand-icon-admin-row),
+html[data-theme='luxury'] body.admin-luxury .editor-form > .form-group:has(.brand-color-preview-bar),
+html[data-theme='luxury'] body.admin-luxury .editor-form > .form-group.form-group--full,
+html[data-theme='luxury'] body.admin-luxury .editor-form > .form-group.form-group--brand-preview {
+  grid-column: 1 / -1;
+}
+
+/* Tiêu đề nhóm + helper + danh sách động: trải trọn hàng */
+html[data-theme='luxury'] body.admin-luxury .editor-form > .sub-section-title,
+html[data-theme='luxury'] body.admin-luxury .editor-form > .helper-text,
+html[data-theme='luxury'] body.admin-luxury .editor-form > .admin-stats-panel,
+html[data-theme='luxury'] body.admin-luxury .editor-form > .admin-form-grid,
+html[data-theme='luxury'] body.admin-luxury .editor-form > .admin-panel,
+html[data-theme='luxury'] body.admin-luxury .editor-form > .admin-redirects,
+html[data-theme='luxury'] body.admin-luxury .editor-form > .vip-card-grid,
+html[data-theme='luxury'] body.admin-luxury .editor-form > .admin-blog-layout,
+html[data-theme='luxury'] body.admin-luxury .editor-form > .blog-categories-layout,
+html[data-theme='luxury'] body.admin-luxury .editor-form > .blog-cat-top-bar,
+html[data-theme='luxury'] body.admin-luxury .editor-form > .onpage-home-layout,
+html[data-theme='luxury'] body.admin-luxury .editor-form > .company-config-stack,
+html[data-theme='luxury'] body.admin-luxury .editor-form > .btn-add,
+html[data-theme='luxury'] body.admin-luxury .editor-form > .btn-vip-save {
+  grid-column: 1 / -1;
+}
+
+/* Khoảng cách dọc giữa các field (Bootstrap .form-group margin-bottom: 16px) */
+html[data-theme='luxury'] body.admin-luxury .editor-form > .form-group {
+  margin-bottom: 16px;
+}
+
+/* Lưới form theo Bootstrap: 3 cột (≥992px) → 2 cột (≥576px) → 1 cột (mobile) */
+@media (min-width: 992px) {
+  html[data-theme='luxury'] body.admin-luxury .editor-form {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  html[data-theme='luxury'] body.admin-luxury .admin-form-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 576px) and (max-width: 991.98px) {
+  html[data-theme='luxury'] body.admin-luxury .editor-form {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  html[data-theme='luxury'] body.admin-luxury .admin-form-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+html[data-theme='luxury'] body.admin-luxury .onpage-preview-panel {
+  border-radius: var(--ref-radius);
+  border: 1px solid var(--ref-border);
+  background: var(--ref-surface);
+  box-shadow: var(--ref-shadow);
+}
+
+html[data-theme='luxury'] body.admin-luxury .onpage-preview--desktop,
+html[data-theme='luxury'] body.admin-luxury .onpage-preview--mobile,
+html[data-theme='luxury'] body.admin-luxury .onpage-preview--social {
+  background: var(--ref-surface);
+  border: 1px solid var(--ref-border);
+  border-radius: var(--ref-radius);
+  box-shadow: var(--ref-shadow);
+}
+
+html[data-theme='luxury'] body.admin-luxury .blog-post-image-preview {
+  background: var(--ref-subtle-bg);
+  border: 1px solid var(--ref-border);
+  border-radius: var(--ref-radius);
+}
+
+html[data-theme='luxury'] body.admin-luxury .vip-card-grid {
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+html[data-theme='luxury'] body.admin-luxury .widget-social-head {
+  border-bottom: 1px solid var(--ref-border);
+}
+
+html[data-theme='luxury'] body.admin-luxury .widget-position-grid {
+  border-color: var(--ref-border);
+}
+
+html[data-theme='luxury'] body.admin-luxury .widget-position-block {
+  border: 1px solid var(--ref-border);
+  border-radius: var(--ref-radius);
+  background: var(--ref-surface);
+  box-shadow: var(--ref-shadow);
+}
+
+html[data-theme='luxury'] body.admin-luxury .home-onpage-analysis {
+  background: var(--ref-surface);
+  border: 1px solid var(--ref-border);
+  border-radius: var(--ref-radius);
+  box-shadow: var(--ref-shadow);
+  padding: 20px;
+}
+
+html[data-theme='luxury'] body.admin-luxury .vip-card {
+  background: var(--ref-surface);
+  border: 0;
+  border-radius: var(--ref-radius);
+  box-shadow: var(--ref-shadow);
+  padding: 20px;
+}
+
+html[data-theme='luxury'] body.admin-luxury .vip-card:hover {
+  transform: none;
+  box-shadow: var(--ref-shadow);
+}
+
+html[data-theme='luxury'] body.admin-luxury .site-lock-control-card {
+  background: var(--ref-surface);
+  border: 1px solid var(--ref-border);
+  border-radius: var(--ref-radius);
+  box-shadow: var(--ref-shadow);
+  padding: 20px;
+  box-shadow: var(--ref-shadow);
+}
+
+html[data-theme='luxury'] body.admin-luxury .site-lock-control-card__icon {
+  background: var(--ref-subtle-bg);
+  border-radius: var(--ref-radius);
+  box-shadow: none;
+  color: var(--ref-text-strong);
+}
+
+html[data-theme='luxury'] body.admin-luxury .site-lock-control-card__status,
+html[data-theme='luxury'] body.admin-luxury .site-lock-control-card__status-dot,
+html[data-theme='luxury'] body.admin-luxury .site-lock-cta__indicator,
+html[data-theme='luxury'] body.admin-luxury .site-lock-cta__knob {
+  border-radius: 999px;
+}
+
+/* --- Bảng điều hướng link 301 (khớp .table của bản tham chiếu) --- */html[data-theme='luxury'] body.admin-luxury .admin-redirects {
+  border: 1px solid var(--ref-border);
+  border-radius: var(--ref-radius);
+  overflow: hidden;
+  background: var(--ref-surface);
+  margin-bottom: 1.25rem;
+  box-shadow: var(--ref-shadow);
+}
+
+html[data-theme='luxury'] body.admin-luxury .admin-redirects-head {
+  background: transparent;
+  border-bottom: 1px solid var(--ref-border);
+  font-family: var(--ref-font);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: normal;
+  text-transform: uppercase;
+  color: var(--ref-text-strong);
+}
+
+html[data-theme='luxury'] body.admin-luxury .admin-redirects-head span:nth-child(1)::before {
+  color: var(--ref-text-strong);
+}
+
+html[data-theme='luxury'] body.admin-luxury .admin-redirect-row {
+  border-bottom: 1px solid var(--ref-border);
+  transition: background 0.2s ease;
+}
+
+html[data-theme='luxury'] body.admin-luxury .admin-redirect-row:hover {
+  background: rgba(153, 153, 153, 0.08);
+}
+
+html[data-theme='luxury'] body.admin-luxury .admin-redirect-row input {
+  border: 1px solid var(--ref-border);
+  border-radius: var(--ref-radius);
+  background: var(--ref-surface);
+  color: var(--ref-text);
+  font-family: var(--ref-font);
+  font-size: 15px;
+  min-height: 38px;
+  padding: 0.6rem 0.75rem;
+}
+
+html[data-theme='luxury'] body.admin-luxury .admin-redirect-row input:focus {
+  border-color: var(--ref-primary);
+  outline: 0;
+}
+
+/* --- Stat inputs (hero) --- */
+html[data-theme='luxury'] body.admin-luxury .admin-stats-panel__block--shared .form-row--stats input[type='number'],
+html[data-theme='luxury'] body.admin-luxury .admin-stats-panel__block--labels .form-row--stats input[type='number'] {
+  width: 100%;
+  box-sizing: border-box;
+  min-height: 38px;
+  padding: 6.752px 14px;
+  border: 1px solid var(--ref-border);
+  border-radius: var(--ref-radius);
+  background: var(--ref-surface);
+  color: var(--ref-text);
+  font-family: var(--ref-font);
+  font-size: 15px;
+  font-weight: 400;
+  text-align: left;
+}
+
+/* --- Input media (URL readonly) --- */
+html[data-theme='luxury'] body.admin-luxury .admin-media-url,
+html[data-theme='luxury'] body.admin-luxury .media-url-readonly {
+  width: 100%;
+  box-sizing: border-box;
+  min-height: 38px;
+  padding: 6.752px 14px;
+  border: 1px solid var(--ref-border) !important;
+  border-radius: var(--ref-radius) !important;
+  background: var(--ref-subtle-bg) !important;
+  color: var(--ref-text) !important;
+  font-family: var(--ref-font);
+  font-size: 13px;
+  line-height: 1.47;
+}
+
+html[data-theme='luxury'] body.admin-luxury .admin-media-url:focus,
+html[data-theme='luxury'] body.admin-luxury .media-url-readonly:focus {
+  background: var(--ref-surface) !important;
+  border-color: var(--ref-primary) !important;
+  color: var(--ref-text) !important;
+  outline: none;
+}
+
+/* --- Segmented pill tabs (media library, onpage preview) --- */
+html[data-theme='luxury'] body.admin-luxury .media-library-tabs {
+  display: inline-flex;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 999px;
+  border: 1px solid var(--ref-border-soft);
+  background: var(--ref-subtle-bg);
+}
+
+html[data-theme='luxury'] body.admin-luxury .media-library-tab,
+html[data-theme='luxury'] body.admin-luxury .onpage-device-tabs button {
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--ref-text);
+  font-family: var(--ref-font);
+  font-size: 13px;
+  font-weight: 500;
+  padding: 6px 14px;
+  border-radius: 999px;
+  cursor: pointer;
+  box-shadow: none;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+html[data-theme='luxury'] body.admin-luxury .media-library-tab:hover:not(.active),
+html[data-theme='luxury'] body.admin-luxury .onpage-device-tabs button:hover:not(.active) {
+  color: var(--ref-text-strong);
+  background: var(--ref-hover-bg);
+}
+
+html[data-theme='luxury'] body.admin-luxury .media-library-tab.active,
+html[data-theme='luxury'] body.admin-luxury .onpage-device-tabs button.active {
+  background: var(--ref-primary);
+  border-color: var(--ref-primary);
+  color: #fff;
+  font-weight: 500;
+  box-shadow: var(--ref-shadow-btn);
+}
+
+html[data-theme='luxury'] body.admin-luxury .onpage-device-tabs {
+  display: inline-flex;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 999px;
+  border: 1px solid var(--ref-border-soft);
+  background: var(--ref-subtle-bg);
+}
+
+/* --- Toggle switch (khớp .form-switch của bản tham chiếu) --- */
+html[data-theme='luxury'] body.admin-luxury .vip-toggle-row {
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--ref-border);
+  border-radius: 0;
+  padding: 10px 0;
+  margin-bottom: 0;
+  box-shadow: none;
+  font-size: 14px;
+  color: var(--ref-text);
+}
+
+html[data-theme='luxury'] body.admin-luxury .vip-toggle-row:last-child {
+  border-bottom: 0;
+}
+
+html[data-theme='luxury'] body.admin-luxury .vip-toggle-row--inline {
+  width: auto;
+  min-width: 0;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+}
+
+html[data-theme='luxury'] body.admin-luxury .vip-toggle-stack .vip-toggle-row--inline {
+  padding: 0;
+  background: transparent;
+  border: 0;
+}
+
+html[data-theme='luxury'] body.admin-luxury .vip-toggle-label {
+  color: var(--ref-text-strong);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+html[data-theme='luxury'] body.admin-luxury .vip-toggle-row:hover {
+  background: transparent;
+  border-color: var(--ref-border);
+}
+
+html[data-theme='luxury'] body.admin-luxury .vip-toggle-row.is-on {
+  background: transparent;
+}
+
+html[data-theme='luxury'] body.admin-luxury .vip-toggle-row strong {
+  color: var(--ref-text-strong);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+html[data-theme='luxury'] body.admin-luxury .vip-toggle-status {
+  font-size: 13px;
+  font-weight: 500;
+}
+
+html[data-theme='luxury'] body.admin-luxury .vip-toggle {
+  width: 44px;
+  height: 24px;
+  background: var(--ref-border-soft);
+  border: 0;
+  border-radius: 999px;
+  box-shadow: none;
+  transition: background 0.2s ease;
+}
+
+html[data-theme='luxury'] body.admin-luxury .vip-toggle.on {
+  background: var(--ref-primary);
+  border-color: transparent;
+  box-shadow: none;
+}
+
+html[data-theme='luxury'] body.admin-luxury .vip-toggle::after {
+  top: 3px;
+  left: 3px;
+  width: 18px;
+  height: 18px;
+  background: #fff;
+  border-radius: 50%;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.24);
+}
+
+html[data-theme='luxury'] body.admin-luxury .vip-toggle.on::after {
+  transform: translateX(20px);
+  background: #fff;
+}
+
+/* --- Site lock CTA (khớp nút của bản tham chiếu) --- */
+html[data-theme='luxury'] body.admin-luxury .site-lock-cta {
+  background: var(--ref-surface);
+  border: 1px solid var(--ref-border);
+  border-radius: var(--ref-radius);
+  box-shadow: none;
+  transform: none;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+html[data-theme='luxury'] body.admin-luxury .site-lock-cta:hover {
+  transform: none;
+  border-color: var(--ref-primary);
+  box-shadow: var(--ref-shadow-btn);
+  background: var(--ref-surface);
+}
+
+html[data-theme='luxury'] body.admin-luxury .site-lock-cta::before {
+  display: none;
+}
+
+html[data-theme='luxury'] body.admin-luxury .site-lock-control-card[data-state='on'] .site-lock-cta {
+  background: var(--ref-primary-subtle);
+  border-color: var(--ref-primary);
+  box-shadow: none;
+}
+
+html[data-theme='luxury'] body.admin-luxury .site-lock-cta__title {
+  font-family: var(--ref-font);
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--ref-text-strong);
+}
+
+html[data-theme='luxury'] body.admin-luxury .site-lock-control-card[data-state='on'] .site-lock-cta__title {
+  color: var(--ref-primary);
+}
+
+html[data-theme='luxury'] body.admin-luxury .site-lock-cta__hint {
+  font-family: var(--ref-font);
+  font-size: 13px;
+  color: var(--ref-text-muted);
+}
+
+html[data-theme='luxury'] body.admin-luxury .site-lock-cta__icon {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--ref-radius);
+  background: var(--ref-primary);
+  color: #fff;
+  box-shadow: none;
+}
+
+html[data-theme='luxury'] body.admin-luxury .site-lock-control-card[data-state='on'] .site-lock-cta__icon {
+  background: var(--ref-primary);
+  box-shadow: none;
+  animation: none;
+}
+
+html[data-theme='luxury'] body.admin-luxury .site-lock-cta__indicator {
+  width: 46px;
+  height: 26px;
+  border-radius: 999px;
+  background: var(--ref-border-soft);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.12);
+}
+
+html[data-theme='luxury'] body.admin-luxury .site-lock-cta__knob {
+  top: 3px;
+  left: 3px;
+  width: 20px;
+  height: 20px;
+  background: #fff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+}
+
+html[data-theme='luxury'] body.admin-luxury .site-lock-control-card[data-state='on'] .site-lock-cta__indicator {
+  background: var(--ref-primary);
+  box-shadow: none;
+}
+
+html[data-theme='luxury'] body.admin-luxury .site-lock-control-card[data-state='on'] .site-lock-cta__knob {
+  transform: translateX(20px);
+  background: #fff;
+}
+
+html[data-theme='luxury'] body.admin-luxury .helper-text {
+  color: var(--ref-text-muted);
+  font-size: 0.8rem;
+}
+
+html[data-theme='luxury'] body.admin-luxury .helper-text::before {
+  content: none;
+}
+
+html[data-theme='luxury'] body.admin-luxury .admin-toggle-chip {
+  border-radius: 999px;
+  border: 1px solid var(--ref-border-soft);
+  background: var(--ref-subtle-bg);
+  color: var(--ref-text);
+}
+
+html[data-theme='luxury'] body.admin-luxury .admin-toggle-chip:has(input:checked) > span {
+  background: var(--ref-primary);
+  color: #fff;
+}
+
+/* Toast notification */
+html[data-theme='luxury'] body.admin-luxury .notification {
+  top: calc(var(--ref-navbar-gap) + var(--ref-navbar-h) + 16px);
+  right: 24px;
+  min-width: 300px;
+  max-width: 420px;
+  padding: 0.8rem 1rem;
+  background: var(--ref-surface);
+  color: var(--ref-text-strong);
+  border: 1px solid var(--ref-border-soft);
+  border-left: 4px solid var(--ref-primary);
+  border-radius: var(--ref-radius);
+  box-shadow: var(--ref-shadow-menu);
+  font-size: 14px;
+  backdrop-filter: none;
+}
+
+html[data-theme='luxury'] body.admin-luxury .notification.success {
+  border-left-color: var(--ref-success);
+}
+
+html[data-theme='luxury'] body.admin-luxury .notification.error {
+  border-left-color: var(--ref-primary);
+}
+
+html[data-theme='luxury'] body.admin-luxury .notification.warning {
+  border-left-color: #f76707;
+}
+
+/* ========================================
+   8. BLOG EDITOR
+   ======================================== */
+
+html[data-theme='luxury'] body.admin-luxury .blog-editor-sticky-bar {
+  position: sticky;
+  top: calc(var(--ref-navbar-gap) + var(--ref-navbar-h) + 8px);
+  z-index: 45;
+  padding: 12px 20px;
+  margin: 0 0 24px;
+  border: 0;
+  border-radius: var(--ref-radius);
+  background: var(--ref-surface);
+  box-shadow: var(--ref-shadow);
+}
+
+html[data-theme='luxury'] body.admin-luxury .blog-editor-sticky-bar__title {
+  font-family: var(--ref-font);
+  font-size: 18px;
+  font-weight: 500;
+  color: var(--ref-text-strong);
+}
+
+html[data-theme='luxury'] body.admin-luxury .blog-editor-admin-content .blog-editor-grid {
+  padding: 0;
+}
+
+html[data-theme='luxury'] body.admin-luxury .blog-editor-card {
+  background: var(--ref-surface);
+  border: 0;
+  border-radius: var(--ref-radius);
+  box-shadow: var(--ref-shadow);
+  padding: 20px;
+}
+
+html[data-theme='luxury'] body.admin-luxury .blog-editor-card-title {
+  font-family: var(--ref-font);
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--ref-text-strong);
+}
+
+html[data-theme='luxury'] body.admin-luxury .blog-input {
+  border: 1px solid var(--ref-border);
+  border-radius: var(--ref-radius);
+  background: var(--ref-surface);
+  color: var(--ref-text);
+  font-family: inherit;
+  font-size: 15px;
+}
+
+html[data-theme='luxury'] body.admin-luxury .blog-input:focus {
+  border-color: var(--ref-primary-hover-border);
+  box-shadow: 0 0.125rem 0.25rem rgba(165, 163, 174, 0.3);
+  outline: none;
+}
+
+html[data-theme='luxury'] body.admin-luxury .btn-toolbar {
+  min-height: 38px;
+  padding: 9.6px 20px;
+  border-radius: var(--ref-radius);
+  font-size: 15px;
+  font-weight: 500;
+}
+
+html[data-theme='luxury'] body.admin-luxury .btn-toolbar.btn-save {
+  background: #009d3f;
+  border-color: #009d3f;
+  color: #fff;
+  box-shadow: var(--ref-shadow-btn);
+}
+
+html[data-theme='luxury'] body.admin-luxury .btn-toolbar.btn-save:hover {
+  background: #008736;
+  border-color: #008736;
+}
+
+html[data-theme='luxury'] body.admin-luxury .btn-toolbar.btn-save-stay {
+  background: #31c96e;
+  border-color: #31c96e;
+  color: #fff;
+  box-shadow: var(--ref-shadow-btn);
+}
+
+html[data-theme='luxury'] body.admin-luxury .btn-toolbar.btn-save-stay:hover {
+  background: #26a856;
+  border-color: #26a856;
+}
+
+html[data-theme='luxury'] body.admin-luxury .btn-toolbar.btn-reset {
+  background: var(--ref-primary);
+  border-color: var(--ref-primary);
+  color: #fff;
+  box-shadow: var(--ref-shadow-btn);
+}
+
+html[data-theme='luxury'] body.admin-luxury .btn-toolbar.btn-reset:hover {
+  background: var(--ref-primary-hover);
+  border-color: var(--ref-primary-hover);
+}
+
+html[data-theme='luxury'] body.admin-luxury .btn-toolbar.btn-exit {
+  background: #ea5455;
+  border-color: #ea5455;
+  color: #fff;
+  box-shadow: var(--ref-shadow-btn);
+}
+
+html[data-theme='luxury'] body.admin-luxury .btn-toolbar.btn-exit:hover {
+  background: #d93d3e;
+  border-color: #d93d3e;
+}
+
+html[data-theme='luxury'] body.admin-luxury .blog-seo-tabs button.active {
+  background: var(--ref-primary);
+  color: #fff;
+  border-color: var(--ref-primary);
+}
+
+/* ========================================
+   9. QUICK-NAV INFO BOX (như bản tham chiếu)
+   ======================================== */
+
+/* Card bọc quicknav — khớp .card + .card-header + .card-body của bản tham chiếu */
+html[data-theme='luxury'] body.admin-luxury .admin-quicknav-card {
+  background: var(--ref-surface);
+  border: 0;
+  border-radius: var(--ref-radius);
+  box-shadow: var(--ref-shadow);
+  margin-bottom: 24px;
+  overflow: hidden;
+}
+
+html[data-theme='luxury'] body.admin-luxury .admin-quicknav-card__header {
+  display: flex;
+  align-items: center;
+  padding: 12px 20px;
+  border-bottom: 0.8px solid var(--ref-border);
+  background: var(--ref-surface);
+}
+
+html[data-theme='luxury'] body.admin-luxury .admin-quicknav-card__header h5 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 1.37;
+  color: var(--ref-text-strong);
+}
+
+html[data-theme='luxury'] body.admin-luxury .admin-quicknav-card__body {
+  padding: 20px;
+}
+
+html[data-theme='luxury'] body.admin-luxury .admin-quicknav {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  /* Bootstrap gutter: ngang 24px, dọc 0px (các hộp xếp hàng dọc sát nhau) */
+  column-gap: 24px;
+  row-gap: 0;
+  /* Canh đúng card-body padding 20px của bản tham chiếu */
+  padding: 0;
+  margin-bottom: 0;
+}
+
+html[data-theme='luxury'] body.admin-luxury .admin-quicknav__item {
+  display: flex;
+  align-items: stretch;
+  gap: 0;
+  padding: 8px;
+  background: var(--ref-surface);
+  border: 0.8px solid var(--ref-border);
+  border-radius: 5px;
+  color: var(--ref-text-strong);
+  text-align: left;
+  font-family: inherit;
+  cursor: pointer;
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+html[data-theme='luxury'] body.admin-luxury .admin-quicknav__item:hover {
+  box-shadow: var(--ref-shadow-btn);
+  color: var(--ref-text-strong);
+}
+
+html[data-theme='luxury'] body.admin-luxury .admin-quicknav__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: 70px;
+  min-height: 62.4px;
+  border-radius: 5px;
+  background: var(--ref-primary);
+  color: #fff;
+  /* Bản tham chiếu: `.info-box-icon` có font-size 30px, icon `<i>` bên trong 35px. */
+  font-size: 30px;
+  line-height: 1;
+}
+
+html[data-theme='luxury'] body.admin-luxury .admin-quicknav__icon > i {
+  font-size: 35px;
+}
+
+html[data-theme='luxury'] body.admin-luxury .admin-quicknav__icon--primary { background: var(--ref-primary); }
+html[data-theme='luxury'] body.admin-luxury .admin-quicknav__icon--danger { background: #f0544f; }
+html[data-theme='luxury'] body.admin-luxury .admin-quicknav__icon--success { background: var(--ref-success); }
+html[data-theme='luxury'] body.admin-luxury .admin-quicknav__icon--info { background: #eb635e; }
+
+html[data-theme='luxury'] body.admin-luxury .admin-quicknav__content {
+  display: block;
+  flex: 1 1 auto;
+  padding: 5px 10px;
+  min-width: 0;
+}
+
+html[data-theme='luxury'] body.admin-luxury .admin-quicknav__text {
+  display: block;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 20px;
+  color: var(--ref-text-strong);
+  text-transform: capitalize;
+}
+
+html[data-theme='luxury'] body.admin-luxury .admin-quicknav__number {
+  display: block;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+  color: var(--ref-text-strong);
+}
+
+/* ========================================
+   10. RESPONSIVE
+   Breakpoint theo bản tham chiếu:
+     ≥1200px : sidebar cố định, navbar left 284px
+     992-1199: sidebar thu gọn (offcanvas), navbar left 24px
+     ≤991px  : navbar margin 16px, content padding 24px 16px
+     ≤767px  : dropdown user position static
+   ======================================== */
+
+@media (max-width: 1199.98px) {
+  html[data-theme='luxury'] body.admin-luxury .admin-header {
+    left: var(--ref-gutter);
+    right: var(--ref-gutter);
+  }
+
+  html[data-theme='luxury'] body.admin-luxury .admin-main {
+    padding-left: var(--ref-gutter);
+  }
+
+  html[data-theme='luxury'] body.admin-luxury .layout-menu-toggle {
+    display: flex;
+  }
+
+  /* Offcanvas: sidebar trượt ra từ trái, cao toàn màn hình */
+  html[data-theme='luxury'] body.admin-luxury .admin-sidebar {
+    top: 0;
+    left: 0;
+    right: auto;
+    bottom: 0;
+    width: var(--ref-sidebar-w);
+    max-width: var(--ref-sidebar-w);
+    max-height: none;
+    height: 100vh;
+    opacity: 1;
+    padding: 0;
+    border-radius: 0;
+    border: none;
+    overflow: hidden;
+    pointer-events: auto;
+    transform: translateX(-100%);
+    box-shadow: none;
+    transition: transform 0.3s ease;
+  }
+
+  html[data-theme='luxury'] body.admin-luxury .admin-sidebar.active {
+    max-height: none;
+    height: 100vh;
+    opacity: 1;
+    pointer-events: auto;
+    overflow: hidden;
+    border-radius: 0;
+    border: none;
+    transform: translateX(0);
+    box-shadow: var(--ref-shadow-lg);
+  }
+
+  html[data-theme='luxury'] body.admin-luxury .admin-sidebar-toggle {
+    display: inline-flex !important;
+  }
+
+  /* Lời chào chỉ hiện từ 1200px trở lên (giống d-none d-xl-flex) */
+  html[data-theme='luxury'] body.admin-luxury .admin-header__greeting {
+    display: none;
+  }
+
+  /* Bản tham chiếu: từ 1200px trở xuống các nút icon trong navbar dùng padding ngang 0
+     (`.nav-link` của Bootstrap chỉ có padding dọc) => bề rộng 26px thay vì 42px. */
+  html[data-theme='luxury'] body.admin-luxury .admin-header .nav-item > .nav-link.admin-header__icon-btn,
+  html[data-theme='luxury'] body.admin-luxury .admin-header .nav-item > .nav-link.admin-header__user-toggle {
+    padding: 8.688px 0;
+  }
+
+  /* Cụm bên trái không được co lại (giống `.navbar-nav` của bản tham chiếu) */
+  html[data-theme='luxury'] body.admin-luxury .admin-header__left {
+    flex: 0 0 auto;
+  }
+
+  /* Badge phiên bản: bản tham chiếu bỏ padding ngang, icon không margin,
+     chữ được phép xuống dòng (giống `white-space: normal`). */
+  html[data-theme='luxury'] body.admin-luxury .admin-header__version {
+    display: block;
+    padding: 8.688px 0;
+    margin-right: 8px;
+    white-space: normal;
+    line-height: 1.47;
+  }
+
+  html[data-theme='luxury'] body.admin-luxury .admin-header__version-icon {
+    display: inline-block;
+    vertical-align: middle;
+    margin-right: 0;
+  }
+
+  /* Khoảng cách giữa các mục bên phải (me-2 / me-3 của Bootstrap) */
+  html[data-theme='luxury'] body.admin-luxury .admin-header__right > .nav-item {
+    margin-right: 8px;
+  }
+
+  html[data-theme='luxury'] body.admin-luxury .admin-header__right > .admin-header__notif {
+    margin-right: 16px;
+  }
+
+  html[data-theme='luxury'] body.admin-luxury .admin-header__right > .admin-header__user {
+    margin-right: 0;
+  }
+
+  html[data-theme='luxury'] body.admin-luxury .admin-quicknav {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 991.98px) {
+  html[data-theme='luxury'] body.admin-luxury .admin-header {
+    left: 16px;
+    right: 16px;
+  }
+
+  html[data-theme='luxury'] body.admin-luxury .admin-main {
+    padding: var(--ref-content-top) 16px 16px;
+  }
+
+  /* Các hộp xếp dọc: margin-bottom 16px (mb-lg-0 chỉ áp dụng từ 992px) */
+  html[data-theme='luxury'] body.admin-luxury .admin-quicknav__item {
+    margin-bottom: 16px;
+  }
+}
+
+@media (max-width: 767.98px) {
+  html[data-theme='luxury'] body.admin-luxury .admin-header {
+    left: 16px;
+    right: 16px;
+    padding: 0 15px;
+  }
+
+  html[data-theme='luxury'] body.admin-luxury .admin-main {
+    padding: var(--ref-content-top) 16px 16px;
+  }
+
+  html[data-theme='luxury'] body.admin-luxury .admin-header__search-label {
+    display: none;
+  }
+
+  /* Bản tham chiếu: badge VERSION xuống 2 dòng ở mobile (`.nav-link` là block,
+     `white-space: normal`) => giữ đúng chiều rộng 60px như bản tham chiếu. */
+  html[data-theme='luxury'] body.admin-luxury .admin-header__version {
+    display: block;
+    max-width: 60px;
+  }
+
+  /* Avatar tài khoản: bản tham chiếu không có margin-left (`.avatar` chỉ `position: relative`) */
+  html[data-theme='luxury'] body.admin-luxury .admin-header__user .avatar {
+    margin-left: 0;
+  }
+
+  html[data-theme='luxury'] body.admin-luxury .admin-header__dropdown--notif,
+  html[data-theme='luxury'] body.admin-luxury .admin-header__dropdown--shortcuts {
+    min-width: 260px;
+    right: -8px;
+  }
+
+  html[data-theme='luxury'] body.admin-luxury .admin-header__shortcuts-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  html[data-theme='luxury'] body.admin-luxury .admin-quicknav {
+    grid-template-columns: minmax(0, 1fr);
+    column-gap: 0;
+    row-gap: 0;
+  }
+
+  html[data-theme='luxury'] body.admin-luxury .admin-quicknav__icon {
+    width: 70px;
+    min-height: 62.4px;
+    font-size: 30px;
+  }
+
+  /* Header mobile: các nút phải vừa trong 358px.
+     Bản tham chiếu dùng `.navbar-nav-right` là flex-wrap không, nên nút phải rút gọn:
+     - Ẩn nhãn "Dashboard" (chỉ giữ icon mũi tên).
+     - Badge VERSION rút còn 60px, các icon-btn 26px. */
+  html[data-theme='luxury'] body.admin-luxury .admin-header__right {
+    flex: 1 1 auto;
+    justify-content: flex-end;
+    min-width: 0;
+  }
+
+  html[data-theme='luxury'] body.admin-luxury .admin-header__right > .btn-preview {
+    width: 26px;
+    min-width: 26px;
+    padding: 8.688px 0;
+    justify-content: center;
+    overflow: hidden;
+    font-size: 0;
+  }
+
+  html[data-theme='luxury'] body.admin-luxury .admin-header__right > .btn-preview i {
+    font-size: 16px;
+  }
+
+  html[data-theme='luxury'] body.admin-luxury .admin-header__right > .nav-item {
+    margin-right: 4px;
+  }
+}
+
+@media (max-width: 575.98px) {
+  html[data-theme='luxury'] body.admin-luxury .editor-form {
+    padding: 16px;
+  }
+
+  html[data-theme='luxury'] body.admin-luxury .admin-content .editor-section > .section-header:not(.section-header-static) {
+    padding: 12px 16px;
+  }
+}
+
+/* ========================================
+   THEME TỐI (khớp bản tham chiếu ở chế độ Dark)
+   Nền #25293c · Surface #2f3349 · Chữ #b6bee3
+   Đặt CUỐI file để đè được các rule sáng ở trên.
+   ======================================== */
+
+html[data-admin-theme-resolved='dark'] body.admin-luxury {
+  --ref-body-bg: #25293c;
+  --ref-surface: #2f3349;
+  --ref-text: #b6bee3;
+  --ref-text-strong: #cfd3ec;
+  --ref-text-muted: #93909e;
+  --ref-text-faint: #a5a3ae;
+  --ref-border: rgba(153, 153, 153, 0.52);
+  --ref-border-soft: rgba(153, 153, 153, 0.28);
+  --ref-subtle-bg: #383c54;
+  --ref-primary-subtle: rgba(192, 32, 38, 0.22);
+  --ref-navbar-bg: rgba(47, 51, 73, 0.95);
+  --ref-nav-item: #b6bee3;
+  --ref-nav-item-hover: #cfd3ec;
+  --ref-hover-bg: rgba(255, 255, 255, 0.08);
+  --ref-shadow-menu: 0 4px 16px rgba(15, 20, 34, 0.55);
+  --ref-shadow-lg: 0 1px 8px rgba(15, 20, 34, 0.55);
+
+  background: var(--ref-body-bg);
+  color: var(--ref-text);
+}
+
+html[data-admin-theme-resolved='dark'] body.admin-luxury .admin-sidebar {
+  background: var(--ref-surface);
+  box-shadow: 0 2px 4px rgba(15, 20, 34, 0.4);
+}
+
+/* Quicknav card + info-box trong dark theme giống bản tham chiếu */
+html[data-admin-theme-resolved='dark'] body.admin-luxury .admin-quicknav-card {
+  background: var(--ref-surface);
+  box-shadow: 0 2px 4px rgba(15, 20, 34, 0.4);
+}
+
+html[data-admin-theme-resolved='dark'] body.admin-luxury .admin-quicknav-card__header {
+  background: var(--ref-surface);
+  border-bottom: 0.8px solid var(--ref-border);
+}
+
+html[data-admin-theme-resolved='dark'] body.admin-luxury .admin-quicknav-card__header h5 {
+  color: var(--ref-text-strong);
+}
+
+html[data-admin-theme-resolved='dark'] body.admin-luxury .admin-quicknav-card__body {
+  background: var(--ref-surface);
+}
+
+html[data-admin-theme-resolved='dark'] body.admin-luxury .admin-quicknav__item {
+  background: var(--ref-body-bg);
+  border: 0.8px solid var(--ref-body-bg);
+}
+
+html[data-admin-theme-resolved='dark'] body.admin-luxury .admin-quicknav__text,
+html[data-admin-theme-resolved='dark'] body.admin-luxury .admin-quicknav__number {
+  color: #ffffff;
+}
+
+html[data-admin-theme-resolved='dark'] body.admin-luxury .admin-quicknav__icon--primary { background: #db5363; }
+html[data-admin-theme-resolved='dark'] body.admin-luxury .admin-quicknav__icon--danger { background: #f0544f; }
+html[data-admin-theme-resolved='dark'] body.admin-luxury .admin-quicknav__icon--success { background: #16db65; }
+html[data-admin-theme-resolved='dark'] body.admin-luxury .admin-quicknav__icon--info { background: #e4403a; }
+
+/* Navbar dark: shadow rgba(15,20,34,.4) 0 2px 4px */
+html[data-admin-theme-resolved='dark'] body.admin-luxury .admin-header,
+html[data-admin-theme-resolved='dark'] body.admin-luxury .admin-header.scrolled {
+  box-shadow: 0 2px 4px rgba(15, 20, 34, 0.4);
+}
+
+/* Menu title trong dark theme dùng màu gold (#e1a714) giống bản tham chiếu */
+html[data-admin-theme-resolved='dark'] body.admin-luxury .admin-sidebar .menu-title,
+html[data-admin-theme-resolved='dark'] body.admin-luxury .admin-sidebar .menu-title > div {
+  color: #e1a714;
+}
+
+html[data-admin-theme-resolved='dark'] body.admin-luxury .admin-sidebar .nav-item,
+html[data-admin-theme-resolved='dark'] body.admin-luxury .admin-nav .nav-item {
+  color: var(--ref-text);
+}
+
+html[data-admin-theme-resolved='dark'] body.admin-luxury .admin-sidebar .nav-item.active,
+html[data-admin-theme-resolved='dark'] body.admin-luxury .admin-sidebar .nav-item:hover,
+html[data-admin-theme-resolved='dark'] body.admin-luxury .admin-nav .nav-item.active,
+html[data-admin-theme-resolved='dark'] body.admin-luxury .admin-nav .nav-item:hover {
+  color: var(--ref-primary-hover);
+}
+
+html[data-admin-theme-resolved='dark'] body.admin-luxury .admin-sidebar .nav-item.active .menu-icon,
+html[data-admin-theme-resolved='dark'] body.admin-luxury .admin-sidebar .nav-item.active > div {
+  color: var(--ref-primary-hover);
+}
+
+/* Tiêu đề card trong dark theme dùng #b6bee3 giống bản tham chiếu */
+html[data-admin-theme-resolved='dark'] body.admin-luxury .admin-panel__title,
+html[data-admin-theme-resolved='dark'] body.admin-luxury .blog-editor-card-title {
+  color: var(--ref-text);
+}
+
+html[data-admin-theme-resolved='dark'] body.admin-luxury .admin-sidebar::after {
+  background: linear-gradient(0deg, #2f3349 20%, rgba(47, 51, 73, 0) 100%);
+}
+
+html[data-admin-theme-resolved='dark'] body.admin-luxury .menu-inner-shadow {
+  background: linear-gradient(rgba(47, 51, 73, 0) 0%, #2f3349 100%);
+}
+
+html[data-admin-theme-resolved='dark'] body.admin-luxury .admin-sidebar__brand {
+  background: var(--ref-surface);
+}
+
+html[data-admin-theme-resolved='dark'] body.admin-luxury .form-group input,
+html[data-admin-theme-resolved='dark'] body.admin-luxury .form-group textarea,
+html[data-admin-theme-resolved='dark'] body.admin-luxury .form-group select,
+html[data-admin-theme-resolved='dark'] body.admin-luxury .editor-form input,
+html[data-admin-theme-resolved='dark'] body.admin-luxury .editor-form textarea,
+html[data-admin-theme-resolved='dark'] body.admin-luxury .editor-form select,
+html[data-admin-theme-resolved='dark'] body.admin-luxury .blog-input {
+  background: var(--ref-surface);
+  border-color: #b6bee3;
+  color: #b6bee3;
+}
+
+html[data-admin-theme-resolved='dark'] body.admin-luxury .form-group input:focus,
+html[data-admin-theme-resolved='dark'] body.admin-luxury .editor-form input:focus,
+html[data-admin-theme-resolved='dark'] body.admin-luxury .blog-input:focus {
+  border-color: var(--ref-primary);
+  box-shadow: none;
+}
+
+html[data-admin-theme-resolved='dark'] body.admin-luxury table thead th {
+  background: transparent;
+  color: #cfd3ec;
+  border-bottom-color: #434968;
+}
+
+html[data-admin-theme-resolved='dark'] body.admin-luxury table tbody td {
+  color: #b6bee3;
+  border-bottom-color: #434968;
+}
+
+html[data-admin-theme-resolved='dark'] body.admin-luxury table tbody tr:hover {
+  background: rgba(255, 255, 255, 0.04);
+}
+
+html[data-admin-theme-resolved='dark'] body.admin-luxury input[type='checkbox'],
+html[data-admin-theme-resolved='dark'] body.admin-luxury input[type='radio'] {
+  background-color: var(--ref-surface);
+  border-color: #b6bee3;
+}
+
+html[data-admin-theme-resolved='dark'] body.admin-luxury .admin-header__dropdown {
+  background: var(--ref-surface);
+}
+
+html[data-admin-theme-resolved='dark'] body.admin-luxury .admin-header__dropdown .dropdown-item {
+  color: var(--ref-text-strong);
+}
+
+html[data-admin-theme-resolved='dark'] body.admin-luxury .admin-header__dropdown .dropdown-item:hover {
+  background: var(--ref-subtle-bg);
+  color: var(--ref-text-strong);
+}
+
+html[data-admin-theme-resolved='dark'] body.admin-luxury .admin-locale-tab,
+html[data-admin-theme-resolved='dark'] body.admin-luxury .admin-item-tab,
+html[data-admin-theme-resolved='dark'] body.admin-luxury .admin-list-tab {
+  background: var(--ref-surface);
+  color: var(--ref-primary-hover);
+}
+
+html[data-admin-theme-resolved='dark'] body.admin-luxury .admin-locale-tab.active,
+html[data-admin-theme-resolved='dark'] body.admin-luxury .admin-item-tab.active,
+html[data-admin-theme-resolved='dark'] body.admin-luxury .admin-list-tab.active {
+  background: var(--ref-surface);
+  color: var(--ref-primary-hover);
+}
+
+html[data-admin-theme-resolved='dark'] body.admin-luxury .section-locale-bar,
+html[data-admin-theme-resolved='dark'] body.admin-luxury .admin-locale-tabs {
+  background: transparent;
+}
+
+html[data-admin-theme-resolved='dark'] body.admin-luxury .notification {
+  background: var(--ref-surface);
+  color: var(--ref-text-strong);
+}
+
+/* === DARK MODE: chi tiết header/dropdown khớp bản tham chiếu === */
+
+/* Dark mode: navbar padding 0 24px (bản tham chiếu dùng padding 24px ở theme tối) */
+html[data-admin-theme-resolved='dark'] body.admin-luxury .admin-header {
+  padding: 0 24px;
+}
+
+/* Avatar: dark mode dùng khung 38x38px, chấm online đỏ #c02026 (top 30px / right 3px) */
+html[data-admin-theme-resolved='dark'] body.admin-luxury .admin-header .avatar {
+  width: 38px;
+  height: 38px;
+}
+
+html[data-admin-theme-resolved='dark'] body.admin-luxury .avatar.avatar-online::after {
+  background: #c02026;
+  border: 0;
+  top: 30px;
+  right: 3px;
+  bottom: auto;
+}
+
+/* Nhãn tìm kiếm trong dark mode dùng #cfd3ec */
+html[data-admin-theme-resolved='dark'] body.admin-luxury .admin-header__search-label {
+  color: #cfd3ec;
+}
+
+/* Tiêu đề dropdown header màu #b6bee3 */
+html[data-admin-theme-resolved='dark'] body.admin-luxury .admin-header__dropdown .dropdown-header h5,
+html[data-admin-theme-resolved='dark'] body.admin-luxury .admin-header__dropdown--notif .dropdown-header h5,
+html[data-admin-theme-resolved='dark'] body.admin-luxury .admin-header__dropdown--shortcuts .dropdown-header h5 {
+  color: #b6bee3;
+}
+
+/* Icon trong dropdown dark mode dùng #cfd3ec */
+html[data-admin-theme-resolved='dark'] body.admin-luxury .admin-header__dropdown .dropdown-item i,
+html[data-admin-theme-resolved='dark'] body.admin-luxury .admin-header__dropdown .dropdown-item i.ti {
+  color: #cfd3ec;
+}
